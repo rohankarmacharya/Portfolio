@@ -1,3 +1,4 @@
+import { FaAws } from "react-icons/fa";
 import {
   SiGo,
   SiTypescript,
@@ -20,6 +21,7 @@ import {
   SiGooglegemini,
   SiLangchain,
   SiModelcontextprotocol,
+  SiGrafana,
 } from "react-icons/si";
 
 import type {
@@ -131,9 +133,11 @@ export const techStack: TechTier[] = [
       { name: "MySQL", icon: SiMysql },
       { name: "MongoDB", icon: SiMongodb },
       { name: "JavaScript", icon: SiJavascript },
+      { name: "Grafana", icon: SiGrafana },
       { name: "GORM", icon: null },
       { name: "Go", icon: SiGo },
       { name: "Fiber", icon: null },
+      { name: "Amazon CloudWatch", icon: FaAws },
     ],
   },
 ];

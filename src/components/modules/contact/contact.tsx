@@ -34,8 +34,8 @@ const Contact = () => {
           Let&apos;s build something reliable
         </motion.h2>
         <motion.p variants={fadeUp} className="mx-auto mb-12 max-w-xl text-center text-fg-muted">
-          Have a backend, API, or system you need designed or untangled? Fill out the form below and I&apos;ll
-          get back to you as soon as possible.
+          Have a backend, API, or AI feature you need designed or untangled? Fill out the form below and
+          I&apos;ll get back to you as soon as possible.
         </motion.p>
 
         <motion.div variants={fadeUp} className="glass-panel rounded-2xl p-6 shadow-xl shadow-fg/5 md:p-9">

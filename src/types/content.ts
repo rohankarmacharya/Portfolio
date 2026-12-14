@@ -4,7 +4,7 @@ import type { IconType } from "react-icons";
 // single component lives next to that component.
 
 export type TechItem = { name: string; icon: IconType | null };
-export type TechTierKey = "daily" | "familiar";
+export type TechTierKey = "daily" | "ai" | "familiar";
 export type TechTier = { key: TechTierKey; label: string; items: TechItem[] };
 
 export type Stat = { value: number; suffix: string; label: string };

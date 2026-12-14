@@ -22,6 +22,7 @@ import {
   SiFirebase,
   SiGooglegemini,
   SiLangchain,
+  SiModelcontextprotocol,
 } from "react-icons/si";
 
 import type {
@@ -45,7 +46,7 @@ export const heroLines: string[] = [
   "Backends for marketplaces and data-heavy products.",
   "Designing clean architectures.",
   "Shipping RBAC & auth systems.",
-  "Exploring AI-native backends.",
+  "Moving into applied AI: LLMs, RAG and agents.",
 ];
 
 // Floating background chips in the hero: kept short, mono-styled, scattered in a ring around the
@@ -108,6 +109,18 @@ export const techStack: TechTier[] = [
     ],
   },
   {
+    key: "ai",
+    label: "Applied AI",
+    items: [
+      { name: "LLM integration", icon: null },
+      { name: "RAG", icon: null },
+      { name: "AI agents", icon: null },
+      { name: "MCP", icon: SiModelcontextprotocol },
+      { name: "Gemini API", icon: SiGooglegemini },
+      { name: "LangChain", icon: SiLangchain },
+    ],
+  },
+  {
     key: "familiar",
     label: "Familiar with",
     items: [
@@ -123,8 +136,6 @@ export const techStack: TechTier[] = [
       { name: "Redis", icon: SiRedis },
       { name: "Prisma", icon: SiPrisma },
       { name: "Firebase", icon: SiFirebase },
-      { name: "Gemini API", icon: SiGooglegemini },
-      { name: "LangChain", icon: SiLangchain },
       { name: "React", icon: SiReact },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
@@ -277,9 +288,9 @@ export const journey: JourneyStep[] = [
   },
   {
     stage: "Now",
-    title: "Currently exploring",
+    title: "Moving into applied AI engineering",
     detail:
-      "AI-native backends: LLM integrations, automations and ML-powered features, built mostly on Node.js and TypeScript with Gemini and LangChain.",
+      "Building LLM-powered apps, RAG pipelines, AI agents and MCP integrations on top of my backend work, and learning the machine learning and deep learning behind them.",
   },
 ];
 

@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const TITLE = "Rohan Karmacharya | Backend Developer";
 const DESCRIPTION =
-  "Portfolio of Rohan Karmacharya, a backend developer building marketplaces and data-heavy products with TypeScript, NestJS and Supabase. Clean architecture, RBAC, and AI-integrated APIs.";
+  "Portfolio of Rohan Karmacharya, a backend developer moving into applied AI engineering. Production APIs with TypeScript, NestJS and Supabase, and now LLM apps, RAG pipelines, AI agents and MCP integrations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://my-portfolio-two-sigma-z37cyvf5yz.vercel.app"),

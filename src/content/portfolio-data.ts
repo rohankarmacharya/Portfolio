@@ -166,17 +166,17 @@ export const projects: Project[] = [
     slug: "school-erp",
     name: "School ERP",
     thesis:
-      "A school administration backend that turns student records, fees, and installment plans into one coherent system instead of three disconnected spreadsheets.",
+      "A school management backend in Go, where I built the accounting side: every student and staff member gets a matching Tigg account, and fee payments post to the school's books automatically.",
     context:
-      "Covers student management and fee management end to end, including installment scheduling, the part that usually breaks when a family pays late or partially. It integrates with Tigg for accounting, so a fee payment inside the ERP reflects correctly in the school's books without manual reconciliation.",
+      "When a student is admitted or a staff member is added, the backend creates their account in Tigg under the right account group and saves the link in a mapping table. It checks that table first, so a retry never creates a second account. Fees then post as double-entry journal vouchers: a charge debits the student's receivable and credits income, a payment debits cash or bank and credits the receivable, and refunds post as their own entries. If the sync to Tigg fails, the fee request returns an error instead of skipping it quietly, so the ERP and the books stay in step. Contacts, contact groups and sub-accounts go through the same Tigg SDK.",
     highlights: [
-      "Student management",
-      "Fee management",
-      "Installment scheduling",
       "Tigg accounting integration",
-      "Backend APIs",
+      "Double-entry journal vouchers",
+      "Account mapping",
+      "Idempotent account creation",
+      "Fee payment sync",
     ],
-    stack: ["Node.js", "TypeScript", "REST APIs"],
+    stack: ["Go", "Fiber", "PostgreSQL", "GORM", "Tigg SDK"],
     visual: "school-erp",
   },
   {

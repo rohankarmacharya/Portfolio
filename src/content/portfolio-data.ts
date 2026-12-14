@@ -267,15 +267,42 @@ export const architectureEdges: ArchitectureEdge[] = [
   ["service", "db"],
 ];
 
-// AI & LLM section: grounded in the real GRC Platform "AI-powered guidelines" feature.
+// AI section: the GRC Platform guideline generator (Go, Gemini). Every point below is in the code.
 export const aiExperience: AiExperience = {
+  eyebrow: "AI in practice",
+  title: "An LLM feature with guardrails",
   intro:
-    "The GRC Platform's guideline engine uses the Gemini API and LangChain to help teams turn raw compliance requirements into structured, actionable guidance, the backend equivalent of a well-organized filing system that also happens to read the filings for you.",
+    "On the GRC Platform, I built the feature that drafts ISO compliance guidelines with Gemini. The backend is written in Go, and the AI call goes through the same checks as any other request: validated input, permissions, rate limits and an activity log.",
   points: [
-    { label: "Gemini API", description: "Structured generation for compliance guideline drafting" },
-    { label: "LangChain", description: "Chaining prompts and context for multi-step AI workflows" },
-    { label: "LLMs", description: "Treated as a service dependency: versioned, tested, monitored" },
+    {
+      label: "Checked input",
+      description:
+        "Sector and categories are validated against the platform's taxonomy before anything is sent to the model.",
+    },
+    {
+      label: "Structured output",
+      description:
+        "Gemini answers in a fixed JSON shape at a low temperature, so the result parses into sections and items.",
+    },
+    {
+      label: "Human sign-off",
+      description:
+        "Drafts stay pending until an admin approves them, and each organization keeps one approved guideline.",
+    },
+    {
+      label: "Usage tracking",
+      description:
+        "One shared AI service logs tokens, response time and failures for every call, without storing prompts or responses.",
+    },
   ],
+  flow: [
+    { title: "Request", detail: "Sector, categories, company context" },
+    { title: "Taxonomy check", detail: "Inputs validated against the database" },
+    { title: "Gemini", detail: "Structured JSON at temperature 0.2" },
+    { title: "Admin review", detail: "Saved as pending until approved" },
+    { title: "Word export", detail: "Approved guideline saved as .docx" },
+  ],
+  flowNotes: ["5 generations per hour per organization", "Tokens, timing and status logged per call"],
 };
 
 // Engineering Journey: only real, confirmed facts. No invented job titles or dates.

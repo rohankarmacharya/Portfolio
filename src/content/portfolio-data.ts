@@ -126,16 +126,13 @@ export const techStack: TechTier[] = [
     items: [
       { name: "Go", icon: SiGo },
       { name: "Fiber", icon: null },
-      { name: "Echo", icon: null },
       { name: "GORM", icon: null },
       { name: "Python", icon: SiPython },
       { name: "JavaScript", icon: SiJavascript },
-      { name: "Express", icon: SiExpress },
       { name: "MongoDB", icon: SiMongodb },
       { name: "MySQL", icon: SiMysql },
       { name: "Redis", icon: SiRedis },
       { name: "Prisma", icon: SiPrisma },
-      { name: "Firebase", icon: SiFirebase },
       { name: "React", icon: SiReact },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
@@ -199,7 +196,7 @@ export const projects: Project[] = [
     thesis:
       "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
     context:
-      "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
+      "Customers post a job and pay up front, and a driver picks it up and gets paid out later, so most of the backend is about handling money and access safely. A NestJS API with 24 feature modules sits in front of Supabase Postgres, where row-level security, constraints and SQL functions protect the data even when a request skips the API. Stripe payments and Connect payouts use idempotency keys, webhook deduplication and row locks, so a retried request never pays anyone twice. Around that sit driver document checks with admin review, live GPS tracking with partitioned history, SMS codes through Twilio and a chat thread for each job.",
     highlights: [
       "NestJS",
       "Supabase (PostgreSQL)",
@@ -207,7 +204,15 @@ export const projects: Project[] = [
       "Real-time GPS tracking",
       "Driver verification",
     ],
-    stack: ["NestJS", "Supabase (PostgreSQL)", "Stripe Connect"],
+    stack: [
+      "NestJS",
+      "TypeScript",
+      "Supabase (PostgreSQL)",
+      "Stripe Connect",
+      "Twilio",
+      "Firebase",
+      "AWS S3",
+    ],
     visual: "freightconx",
   },
   {
@@ -216,7 +221,7 @@ export const projects: Project[] = [
     thesis:
       "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
     context:
-      "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
+      "ASIC, the Australian regulator, publishes insolvency data as Excel files. A weekly Python ETL finds the latest release, cleans and validates it with pandas and Pydantic, and loads it into Supabase Postgres with upserts, so running it twice never creates duplicates. Postgres holds the counting rules in shared views and functions, and TypeScript services read the results for the public statistics pages. Because a bad file can quietly produce wrong public numbers, risky steps stop if they would change too much data, and records ASIC drops are flagged instead of deleted, so history is kept and changes can be reversed.",
     highlights: [
       "Supabase (PostgreSQL)",
       "ETL pipelines",
@@ -224,7 +229,7 @@ export const projects: Project[] = [
       "Admin tooling",
       "Data verification",
     ],
-    stack: ["Supabase (PostgreSQL)"],
+    stack: ["Python", "pandas", "Pydantic", "Supabase (PostgreSQL)", "TypeScript", "pgTAP"],
     visual: "sbr",
   },
 ];
@@ -284,7 +289,7 @@ export const journey: JourneyStep[] = [
     stage: "Building",
     title: "From frontend projects to backend systems",
     detail:
-      "Moved from React/Next.js class projects toward backend-first work: clean architecture, RBAC, and multi-service systems like the GRC Platform and School ERP.",
+      "Moved from React/Next.js class projects to backend-first work with clean architecture and RBAC: the GRC Platform, School ERP, FreightConx (a freight and logistics app with payments and live tracking) and SBR Success (a data pipeline behind Australian insolvency statistics).",
   },
   {
     stage: "Now",

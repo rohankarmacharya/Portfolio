@@ -146,20 +146,20 @@ export const projects: Project[] = [
     slug: "grc-platform",
     name: "GRC Platform",
     thesis:
-      "An enterprise Governance, Risk & Compliance platform for organizations that can't afford ambiguity in who can see or change what.",
+      "A multi-tenant Governance, Risk & Compliance platform I worked on across two versions: a first version in Go and MongoDB, then a rebuild on NestJS and PostgreSQL where each tenant's data is kept apart by the database itself.",
     context:
-      "Built to help enterprise teams manage compliance frameworks, audits, and risk workflows in one place. The hard part isn't the CRUD. It's making sure every action is attributable, every permission is scoped correctly, and the system holds up under audit scrutiny. Clean Architecture keeps the domain rules (who can approve what, how frameworks map to controls) independent of the delivery layer, so the platform can grow new compliance modules without rewriting the core.",
+      "V1 was Go, Fiber and MongoDB. There I built the Gemini guideline generator and its shared AI service with token logging, TOTP two-factor login, login rate limits, field-level encryption, activity logs with retention, and evidence collection with a review workflow, where one piece of evidence can count toward several frameworks. V2 is a rebuild on NestJS, Next.js, Prisma and PostgreSQL, with row-level security keeping each tenant's data separate. There I built report generation for six report types as background jobs with retries, branded PDFs and secure downloads, the tenant and organization analytics dashboards, the control mapping engine and in-app notifications. I also ran a security pass that closed cross-organization access gaps, parameterized raw SQL, and blocked stored XSS and CSV formula injection.",
     highlights: [
-      "Clean Architecture",
-      "RBAC",
-      "AI-powered guidelines",
-      "Compliance frameworks",
+      "Multi-tenant row-level security",
+      "AI guideline generation",
+      "Background report jobs",
+      "Control mapping engine",
+      "Analytics dashboards",
+      "TOTP 2FA",
+      "Encryption",
       "Audit & activity logs",
-      "2FA",
-      "Background jobs",
-      "Monorepo",
     ],
-    stack: ["TypeScript", "Node.js", "Prisma", "PostgreSQL", "Docker"],
+    stack: ["Go", "Fiber", "MongoDB", "NestJS", "Next.js", "PostgreSQL", "Prisma", "Redis", "Gemini API"],
     visual: "grc",
   },
   {
@@ -278,7 +278,7 @@ export const aiExperience: AiExperience = {
   eyebrow: "AI in practice",
   title: "An LLM feature with guardrails",
   intro:
-    "On the GRC Platform, I built the feature that drafts ISO compliance guidelines with Gemini. The backend is written in Go, and the AI call goes through the same checks as any other request: validated input, permissions, rate limits and an activity log.",
+    "On the first version of the GRC Platform, written in Go, I built the feature that drafts ISO compliance guidelines with Gemini, and the AI call goes through the same checks as any other request: validated input, permissions, rate limits and an activity log.",
   points: [
     {
       label: "Checked input",

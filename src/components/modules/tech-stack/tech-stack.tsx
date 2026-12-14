@@ -132,9 +132,11 @@ const TechStack = () => {
               {tier.label}
             </motion.h3>
             <motion.div variants={stagger(0.05)} className="flex flex-wrap gap-3">
-              {tier.items.map((item) => (
-                <Chip key={item.name} {...item} tier={tier.key} />
-              ))}
+              {[...tier.items]
+                .sort((a, b) => b.name.localeCompare(a.name))
+                .map((item) => (
+                  <Chip key={item.name} {...item} tier={tier.key} />
+                ))}
             </motion.div>
           </motion.div>
         ))}

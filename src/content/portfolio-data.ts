@@ -16,7 +16,6 @@ import {
   SiGithub,
   SiReact,
   SiNextdotjs,
-  SiTailwindcss,
   SiSwagger,
   SiGooglegemini,
   SiLangchain,
@@ -87,7 +86,9 @@ export const philosophyPrinciples: PhilosophyPrinciple[] = [
   },
 ];
 
-// Tech stack in two tiers: what I use day to day, then what I've worked with. `icon` is a
+// Tech stack in three tiers, shown in this order: what I use day to day, applied AI, then what I've
+// worked with. Items render in reverse alphabetical order (Z to A) within a tier (tech-stack.tsx sorts
+// them), and are kept in that order here too so the file reads the same as the page. `icon` is a
 // react-icons component where a maintained brand icon exists; entries without one fall back to
 // a monogram tile rendered by tech-stack.tsx (kept visually consistent, not "missing").
 export const techStack: TechTier[] = [
@@ -96,44 +97,43 @@ export const techStack: TechTier[] = [
     label: "Daily drivers",
     items: [
       { name: "TypeScript", icon: SiTypescript },
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "NestJS", icon: SiNestjs },
-      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Swagger", icon: SiSwagger },
       { name: "Supabase", icon: SiSupabase },
       { name: "Python", icon: SiPython },
-      { name: "Docker", icon: SiDocker },
-      { name: "Git", icon: SiGit },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "NestJS", icon: SiNestjs },
       { name: "GitHub", icon: SiGithub },
-      { name: "Swagger", icon: SiSwagger },
+      { name: "Git", icon: SiGit },
+      { name: "Docker", icon: SiDocker },
     ],
   },
   {
     key: "ai",
     label: "Applied AI",
     items: [
-      { name: "LLM integration", icon: null },
       { name: "RAG", icon: null },
-      { name: "AI agents", icon: null },
       { name: "MCP", icon: SiModelcontextprotocol },
-      { name: "Gemini API", icon: SiGooglegemini },
+      { name: "LLM integration", icon: null },
       { name: "LangChain", icon: SiLangchain },
+      { name: "Gemini API", icon: SiGooglegemini },
+      { name: "AI agents", icon: null },
     ],
   },
   {
     key: "familiar",
     label: "Familiar with",
     items: [
+      { name: "Redis", icon: SiRedis },
+      { name: "React", icon: SiReact },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "MySQL", icon: SiMysql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "GORM", icon: null },
       { name: "Go", icon: SiGo },
       { name: "Fiber", icon: null },
-      { name: "GORM", icon: null },
-      { name: "JavaScript", icon: SiJavascript },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "MySQL", icon: SiMysql },
-      { name: "Redis", icon: SiRedis },
-      { name: "Prisma", icon: SiPrisma },
-      { name: "React", icon: SiReact },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
   },
 ];

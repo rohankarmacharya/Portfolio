@@ -183,11 +183,17 @@ export const projects: Project[] = [
     slug: "tigg-sdk",
     name: "Tigg SDK Integration",
     thesis:
-      "An integration layer over Tigg's accounting APIs (contacts, journals, and accounts) so other systems can post financial data without touching accounting internals directly.",
+      "A Go SDK for Tigg's accounting API, so other systems can post accounts, journals, invoices and contacts without dealing with request signing or Tigg's data model directly.",
     context:
-      "Wraps Tigg's accounting primitives (contacts, journal entries, chart of accounts) behind a consistent interface, used by the School ERP and other internal systems to keep financial records in sync. The goal was a boundary clean enough that consuming systems never need to know how Tigg models a transaction internally.",
-    highlights: ["Accounting APIs", "Contacts", "Journals", "Accounts", "Financial data sync"],
-    stack: ["Node.js", "TypeScript", "REST APIs"],
+      "One Accounting entry point exposes typed services for accounts and account groups, balances, journal vouchers (create, approve, print, void), invoices, credit notes, contacts and products. Every call goes through a single generic client that adds a nonce and timestamp, signs the payload with HMAC-SHA256 and turns Tigg's error responses into structured Go errors, so callers never handle signing or raw JSON. The School ERP uses it to keep fee payments and the school's books in sync, and each package has its own tests.",
+    highlights: [
+      "Signed requests (HMAC-SHA256)",
+      "Typed models",
+      "Journal vouchers",
+      "Invoices & credit notes",
+      "Contacts & accounts",
+    ],
+    stack: ["Go", "net/http", "Go generics", "REST APIs"],
     visual: "tigg",
   },
   {

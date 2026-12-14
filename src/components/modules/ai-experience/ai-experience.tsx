@@ -2,40 +2,92 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import React from "react";
-import type { IconType } from "react-icons";
-import { SiGooglegemini, SiLangchain } from "react-icons/si";
 
 import Section from "@/components/shared/layout/section";
 import { aiExperience } from "@/content/portfolio-data";
-import { fadeUp, stagger, scaleIn, viewport, revealOnScroll } from "@/lib/motion/variants";
+import { fadeUp, stagger, scaleIn, revealOnScroll } from "@/lib/motion/variants";
 
-const ICONS: Record<string, IconType> = { "Gemini API": SiGooglegemini, LangChain: SiLangchain };
+// One pulse runs down the rail and lights each stage as it passes, then the cycle starts again,
+// standing in for guideline requests that keep moving through the same checks.
+const STEP_SECONDS = 1.1;
 
-const PromptFlow = () => {
+const GuidelineFlow = () => {
   const reduce = useReducedMotion();
-  const bubbles = [
-    { text: "Raw compliance requirement", align: "left" },
-    { text: "Gemini + LangChain", align: "right", accent: true },
-    { text: "Structured guideline", align: "left" },
-  ];
+  const { flow, flowNotes } = aiExperience;
+  const cycle = flow.length * STEP_SECONDS;
 
   return (
-    <div className="glass-panel flex flex-col gap-3 rounded-3xl p-6">
-      {bubbles.map((b, i) => (
-        <motion.div
-          key={b.text}
-          initial={{ opacity: 0, x: b.align === "left" ? -16 : 16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={viewport}
-          transition={{ duration: 0.6, delay: reduce ? 0 : i * 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className={`max-w-[85%] rounded-2xl px-4 py-2.5 font-mono text-sm ${
-            b.align === "right" ? "self-end" : "self-start"
-          } ${b.accent ? "bg-accent text-accent-fg" : "border border-border bg-bg-soft text-fg-muted"}`}
-        >
-          {b.text}
-        </motion.div>
-      ))}
-    </div>
+    <motion.div {...revealOnScroll} variants={scaleIn} className="glass-panel rounded-3xl p-6 sm:p-8">
+      <div className="relative">
+        {/* Rail between the first and last marker centers */}
+        <div aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px -translate-x-1/2 bg-border">
+          {!reduce && (
+            <motion.span
+              className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_var(--color-accent)]"
+              animate={{ top: ["0%", "100%"] }}
+              transition={{
+                duration: (flow.length - 1) * STEP_SECONDS,
+                delay: STEP_SECONDS / 2,
+                repeat: Infinity,
+                repeatDelay: STEP_SECONDS,
+                ease: "linear",
+              }}
+            />
+          )}
+        </div>
+
+        <ol className="relative flex flex-col gap-5">
+          {flow.map((step, i) => (
+            <li key={step.title} className="relative flex items-center gap-4">
+              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-bg font-mono text-[11px] text-fg-muted">
+                {!reduce && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full border border-accent bg-accent-soft"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 0] }}
+                    transition={{
+                      duration: STEP_SECONDS,
+                      delay: i * STEP_SECONDS,
+                      repeat: Infinity,
+                      repeatDelay: cycle - STEP_SECONDS,
+                      ease: "easeInOut",
+                    }}
+                  />
+                )}
+                <span className="relative">{String(i + 1).padStart(2, "0")}</span>
+              </span>
+              <span className="flex flex-col">
+                <span className="text-sm font-medium text-fg">{step.title}</span>
+                <span className="font-mono text-xs text-fg-muted">{step.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
+        {flowNotes.map((note) => (
+          <span
+            key={note}
+            className="flex items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-[11px] text-fg-muted"
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              {!reduce && (
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-accent-2"
+                  animate={{ scale: [1, 2.6], opacity: [0.7, 0] }}
+                  transition={{ duration: STEP_SECONDS * 1.5, repeat: Infinity, ease: "easeOut" }}
+                />
+              )}
+              <span className="relative h-1.5 w-1.5 rounded-full bg-accent-2" />
+            </span>
+            {note}
+          </span>
+        ))}
+      </div>
+    </motion.div>
   );
 };
 
@@ -48,36 +100,28 @@ const AIExperience = () => {
             variants={fadeUp}
             className="mb-2 font-mono text-sm tracking-[0.2em] text-accent uppercase"
           >
-            AI &amp; LLM experience
+            {aiExperience.eyebrow}
           </motion.p>
           <motion.h2 variants={fadeUp} className="mb-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Backends that reason, not just respond
+            {aiExperience.title}
           </motion.h2>
           <motion.p variants={fadeUp} className="mb-8 leading-relaxed text-fg-muted">
             {aiExperience.intro}
           </motion.p>
 
           <motion.ul variants={stagger(0.08)} className="flex flex-col gap-3">
-            {aiExperience.points.map((point) => {
-              const Icon = ICONS[point.label];
-              return (
-                <motion.li
-                  key={point.label}
-                  variants={scaleIn}
-                  className="glass-panel flex items-center gap-3 rounded-xl px-4 py-3"
-                >
-                  {Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />}
-                  <span className="text-sm">
-                    <span className="font-medium">{point.label}</span>
-                    <span className="text-fg-muted">: {point.description}</span>
-                  </span>
-                </motion.li>
-              );
-            })}
+            {aiExperience.points.map((point) => (
+              <motion.li key={point.label} variants={scaleIn} className="glass-panel rounded-xl px-4 py-3">
+                <span className="text-sm">
+                  <span className="font-medium">{point.label}</span>
+                  <span className="text-fg-muted">: {point.description}</span>
+                </span>
+              </motion.li>
+            ))}
           </motion.ul>
         </motion.div>
 
-        <PromptFlow />
+        <GuidelineFlow />
       </div>
     </Section>
   );

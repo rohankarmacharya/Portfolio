@@ -3,7 +3,6 @@ import {
   SiTypescript,
   SiJavascript,
   SiPython,
-  SiExpress,
   SiNodedotjs,
   SiPostgresql,
   SiMongodb,
@@ -17,11 +16,10 @@ import {
   SiGithub,
   SiReact,
   SiNextdotjs,
-  SiTailwindcss,
   SiSwagger,
-  SiFirebase,
   SiGooglegemini,
   SiLangchain,
+  SiModelcontextprotocol,
 } from "react-icons/si";
 
 import type {
@@ -45,7 +43,7 @@ export const heroLines: string[] = [
   "Backends for marketplaces and data-heavy products.",
   "Designing clean architectures.",
   "Shipping RBAC & auth systems.",
-  "Exploring AI-native backends.",
+  "Moving into applied AI: LLMs, RAG and agents.",
 ];
 
 // Floating background chips in the hero: kept short, mono-styled, scattered in a ring around the
@@ -88,7 +86,9 @@ export const philosophyPrinciples: PhilosophyPrinciple[] = [
   },
 ];
 
-// Tech stack in two tiers: what I use day to day, then what I've worked with. `icon` is a
+// Tech stack in three tiers, shown in this order: what I use day to day, applied AI, then what I've
+// worked with. Items render in reverse alphabetical order (Z to A) within a tier (tech-stack.tsx sorts
+// them), and are kept in that order here too so the file reads the same as the page. `icon` is a
 // react-icons component where a maintained brand icon exists; entries without one fall back to
 // a monogram tile rendered by tech-stack.tsx (kept visually consistent, not "missing").
 export const techStack: TechTier[] = [
@@ -97,37 +97,43 @@ export const techStack: TechTier[] = [
     label: "Daily drivers",
     items: [
       { name: "TypeScript", icon: SiTypescript },
+      { name: "Swagger", icon: SiSwagger },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "Python", icon: SiPython },
+      { name: "PostgreSQL", icon: SiPostgresql },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "NestJS", icon: SiNestjs },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Supabase", icon: SiSupabase },
-      { name: "Docker", icon: SiDocker },
-      { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
-      { name: "Swagger", icon: SiSwagger },
+      { name: "Git", icon: SiGit },
+      { name: "Docker", icon: SiDocker },
+    ],
+  },
+  {
+    key: "ai",
+    label: "Applied AI",
+    items: [
+      { name: "RAG", icon: null },
+      { name: "MCP", icon: SiModelcontextprotocol },
+      { name: "LLM integration", icon: null },
+      { name: "LangChain", icon: SiLangchain },
+      { name: "Gemini API", icon: SiGooglegemini },
+      { name: "AI agents", icon: null },
     ],
   },
   {
     key: "familiar",
     label: "Familiar with",
     items: [
+      { name: "Redis", icon: SiRedis },
+      { name: "React", icon: SiReact },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "MySQL", icon: SiMysql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "GORM", icon: null },
       { name: "Go", icon: SiGo },
       { name: "Fiber", icon: null },
-      { name: "Echo", icon: null },
-      { name: "GORM", icon: null },
-      { name: "Python", icon: SiPython },
-      { name: "JavaScript", icon: SiJavascript },
-      { name: "Express", icon: SiExpress },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "MySQL", icon: SiMysql },
-      { name: "Redis", icon: SiRedis },
-      { name: "Prisma", icon: SiPrisma },
-      { name: "Firebase", icon: SiFirebase },
-      { name: "Gemini API", icon: SiGooglegemini },
-      { name: "LangChain", icon: SiLangchain },
-      { name: "React", icon: SiReact },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
   },
 ];
@@ -138,48 +144,54 @@ export const projects: Project[] = [
     slug: "grc-platform",
     name: "GRC Platform",
     thesis:
-      "An enterprise Governance, Risk & Compliance platform for organizations that can't afford ambiguity in who can see or change what.",
+      "A multi-tenant Governance, Risk & Compliance platform I worked on across two versions: a first version in Go and MongoDB, then a rebuild on NestJS and PostgreSQL where each tenant's data is kept apart by the database itself.",
     context:
-      "Built to help enterprise teams manage compliance frameworks, audits, and risk workflows in one place. The hard part isn't the CRUD. It's making sure every action is attributable, every permission is scoped correctly, and the system holds up under audit scrutiny. Clean Architecture keeps the domain rules (who can approve what, how frameworks map to controls) independent of the delivery layer, so the platform can grow new compliance modules without rewriting the core.",
+      "V1 was Go, Fiber and MongoDB. There I built the Gemini guideline generator and its shared AI service with token logging, TOTP two-factor login, login rate limits, field-level encryption, activity logs with retention, and evidence collection with a review workflow, where one piece of evidence can count toward several frameworks. V2 is a rebuild on NestJS, Next.js, Prisma and PostgreSQL, with row-level security keeping each tenant's data separate. There I built report generation for six report types as background jobs with retries, branded PDFs and secure downloads, the tenant and organization analytics dashboards, the control mapping engine and in-app notifications. I also ran a security pass that closed cross-organization access gaps, parameterized raw SQL, and blocked stored XSS and CSV formula injection.",
     highlights: [
-      "Clean Architecture",
-      "RBAC",
-      "AI-powered guidelines",
-      "Compliance frameworks",
+      "Multi-tenant row-level security",
+      "AI guideline generation",
+      "Background report jobs",
+      "Control mapping engine",
+      "Analytics dashboards",
+      "TOTP 2FA",
+      "Encryption",
       "Audit & activity logs",
-      "2FA",
-      "Background jobs",
-      "Monorepo",
     ],
-    stack: ["TypeScript", "Node.js", "Prisma", "PostgreSQL", "Docker"],
+    stack: ["Go", "Fiber", "MongoDB", "NestJS", "Next.js", "PostgreSQL", "Prisma", "Redis", "Gemini API"],
     visual: "grc",
   },
   {
     slug: "school-erp",
     name: "School ERP",
     thesis:
-      "A school administration backend that turns student records, fees, and installment plans into one coherent system instead of three disconnected spreadsheets.",
+      "A school management backend in Go, where I built the accounting side: every student and staff member gets a matching Tigg account, and fee payments post to the school's books automatically.",
     context:
-      "Covers student management and fee management end to end, including installment scheduling, the part that usually breaks when a family pays late or partially. It integrates with Tigg for accounting, so a fee payment inside the ERP reflects correctly in the school's books without manual reconciliation.",
+      "When a student is admitted or a staff member is added, the backend creates their account in Tigg under the right account group and saves the link in a mapping table. It checks that table first, so a retry never creates a second account. Fees then post as double-entry journal vouchers: a charge debits the student's receivable and credits income, a payment debits cash or bank and credits the receivable, and refunds post as their own entries. If the sync to Tigg fails, the fee request returns an error instead of skipping it quietly, so the ERP and the books stay in step. Contacts, contact groups and sub-accounts go through the same Tigg SDK.",
     highlights: [
-      "Student management",
-      "Fee management",
-      "Installment scheduling",
       "Tigg accounting integration",
-      "Backend APIs",
+      "Double-entry journal vouchers",
+      "Account mapping",
+      "Idempotent account creation",
+      "Fee payment sync",
     ],
-    stack: ["Node.js", "TypeScript", "REST APIs"],
+    stack: ["Go", "Fiber", "PostgreSQL", "GORM", "Tigg SDK"],
     visual: "school-erp",
   },
   {
     slug: "tigg-sdk",
     name: "Tigg SDK Integration",
     thesis:
-      "An integration layer over Tigg's accounting APIs (contacts, journals, and accounts) so other systems can post financial data without touching accounting internals directly.",
+      "A Go SDK for Tigg's accounting API, so other systems can post accounts, journals, invoices and contacts without dealing with request signing or Tigg's data model directly.",
     context:
-      "Wraps Tigg's accounting primitives (contacts, journal entries, chart of accounts) behind a consistent interface, used by the School ERP and other internal systems to keep financial records in sync. The goal was a boundary clean enough that consuming systems never need to know how Tigg models a transaction internally.",
-    highlights: ["Accounting APIs", "Contacts", "Journals", "Accounts", "Financial data sync"],
-    stack: ["Node.js", "TypeScript", "REST APIs"],
+      "One Accounting entry point exposes typed services for accounts and account groups, balances, journal vouchers (create, approve, print, void), invoices, credit notes, contacts and products. Every call goes through a single generic client that adds a nonce and timestamp, signs the payload with HMAC-SHA256 and turns Tigg's error responses into structured Go errors, so callers never handle signing or raw JSON. The School ERP uses it to keep fee payments and the school's books in sync, and each package has its own tests.",
+    highlights: [
+      "Signed requests (HMAC-SHA256)",
+      "Typed models",
+      "Journal vouchers",
+      "Invoices & credit notes",
+      "Contacts & accounts",
+    ],
+    stack: ["Go", "net/http", "Go generics", "REST APIs"],
     visual: "tigg",
   },
   {
@@ -188,7 +200,7 @@ export const projects: Project[] = [
     thesis:
       "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
     context:
-      "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
+      "Customers post a job and pay up front, and a driver picks it up and gets paid out later, so most of the backend is about handling money and access safely. A NestJS API with 24 feature modules sits in front of Supabase Postgres, where row-level security, constraints and SQL functions protect the data even when a request skips the API. Stripe payments and Connect payouts use idempotency keys, webhook deduplication and row locks, so a retried request never pays anyone twice. Around that sit driver document checks with admin review, live GPS tracking with partitioned history, SMS codes through Twilio and a chat thread for each job.",
     highlights: [
       "NestJS",
       "Supabase (PostgreSQL)",
@@ -196,7 +208,15 @@ export const projects: Project[] = [
       "Real-time GPS tracking",
       "Driver verification",
     ],
-    stack: ["NestJS", "Supabase (PostgreSQL)", "Stripe Connect"],
+    stack: [
+      "NestJS",
+      "TypeScript",
+      "Supabase (PostgreSQL)",
+      "Stripe Connect",
+      "Twilio",
+      "Firebase",
+      "AWS S3",
+    ],
     visual: "freightconx",
   },
   {
@@ -205,7 +225,7 @@ export const projects: Project[] = [
     thesis:
       "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
     context:
-      "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
+      "ASIC, the Australian regulator, publishes insolvency data as Excel files. A weekly Python ETL finds the latest release, cleans and validates it with pandas and Pydantic, and loads it into Supabase Postgres with upserts, so running it twice never creates duplicates. Postgres holds the counting rules in shared views and functions, and TypeScript services read the results for the public statistics pages. Because a bad file can quietly produce wrong public numbers, risky steps stop if they would change too much data, and records ASIC drops are flagged instead of deleted, so history is kept and changes can be reversed.",
     highlights: [
       "Supabase (PostgreSQL)",
       "ETL pipelines",
@@ -213,7 +233,7 @@ export const projects: Project[] = [
       "Admin tooling",
       "Data verification",
     ],
-    stack: ["Supabase (PostgreSQL)"],
+    stack: ["Python", "pandas", "Pydantic", "Supabase (PostgreSQL)", "TypeScript", "pgTAP"],
     visual: "sbr",
   },
 ];
@@ -251,15 +271,42 @@ export const architectureEdges: ArchitectureEdge[] = [
   ["service", "db"],
 ];
 
-// AI & LLM section: grounded in the real GRC Platform "AI-powered guidelines" feature.
+// AI section: the GRC Platform guideline generator (Go, Gemini). Every point below is in the code.
 export const aiExperience: AiExperience = {
+  eyebrow: "AI in practice",
+  title: "An LLM feature with guardrails",
   intro:
-    "The GRC Platform's guideline engine uses the Gemini API and LangChain to help teams turn raw compliance requirements into structured, actionable guidance, the backend equivalent of a well-organized filing system that also happens to read the filings for you.",
+    "On the first version of the GRC Platform, written in Go, I built the feature that drafts ISO compliance guidelines with Gemini, and the AI call goes through the same checks as any other request: validated input, permissions, rate limits and an activity log.",
   points: [
-    { label: "Gemini API", description: "Structured generation for compliance guideline drafting" },
-    { label: "LangChain", description: "Chaining prompts and context for multi-step AI workflows" },
-    { label: "LLMs", description: "Treated as a service dependency: versioned, tested, monitored" },
+    {
+      label: "Checked input",
+      description:
+        "Sector and categories are validated against the platform's taxonomy before anything is sent to the model.",
+    },
+    {
+      label: "Structured output",
+      description:
+        "Gemini answers in a fixed JSON shape at a low temperature, so the result parses into sections and items.",
+    },
+    {
+      label: "Human sign-off",
+      description:
+        "Drafts stay pending until an admin approves them, and each organization keeps one approved guideline.",
+    },
+    {
+      label: "Usage tracking",
+      description:
+        "One shared AI service logs tokens, response time and failures for every call, without storing prompts or responses.",
+    },
   ],
+  flow: [
+    { title: "Request", detail: "Sector, categories, company context" },
+    { title: "Taxonomy check", detail: "Inputs validated against the database" },
+    { title: "Gemini", detail: "Structured JSON at temperature 0.2" },
+    { title: "Admin review", detail: "Saved as pending until approved" },
+    { title: "Word export", detail: "Approved guideline saved as .docx" },
+  ],
+  flowNotes: ["5 generations per hour per organization", "Tokens, timing and status logged per call"],
 };
 
 // Engineering Journey: only real, confirmed facts. No invented job titles or dates.
@@ -273,13 +320,13 @@ export const journey: JourneyStep[] = [
     stage: "Building",
     title: "From frontend projects to backend systems",
     detail:
-      "Moved from React/Next.js class projects toward backend-first work: clean architecture, RBAC, and multi-service systems like the GRC Platform and School ERP.",
+      "Moved from React/Next.js class projects to backend-first work with clean architecture and RBAC: the GRC Platform, School ERP, FreightConx (a freight and logistics app with payments and live tracking) and SBR Success (a data pipeline behind Australian insolvency statistics).",
   },
   {
     stage: "Now",
-    title: "Currently exploring",
+    title: "Moving into applied AI engineering",
     detail:
-      "AI-native backends: LLM integrations, automations and ML-powered features, built mostly on Node.js and TypeScript with Gemini and LangChain.",
+      "Building LLM-powered apps, RAG pipelines, AI agents and MCP integrations on top of my backend work, and learning the machine learning and deep learning behind them.",
   },
 ];
 

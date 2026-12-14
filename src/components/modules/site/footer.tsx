@@ -64,7 +64,7 @@ const Footer = () => {
           <div className="flex flex-col gap-2">
             <Image src={isDark ? assets.logo_dark : assets.logo} alt="Rohan Karmacharya" className="w-24" />
             <p className="font-mono text-xs text-fg-muted">
-              Backend Developer · TypeScript · NestJS · Supabase
+              Backend Developer · Applied AI · TypeScript · NestJS
             </p>
           </div>
 

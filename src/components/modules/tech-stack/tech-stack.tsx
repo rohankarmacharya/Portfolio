@@ -40,12 +40,18 @@ const AnimatedCounter = ({ value, suffix = "" }: AnimatedCounterProps) => {
   );
 };
 
-// Daily drivers sit on an accent-tinted surface at a larger size; the familiar tier keeps the
-// plain glass chip with muted text, so the two tiers read apart in both themes.
+// Daily drivers sit on an accent-tinted surface at a larger size, applied AI uses the second accent
+// at the same size, and the familiar tier keeps the plain glass chip with muted text, so the three
+// tiers read apart in both themes.
 const CHIP_STYLES: Record<TechTierKey, { chip: string; icon: string; name: string }> = {
   daily: {
     chip: "border border-accent/30 bg-accent-soft px-5 py-3 hover:border-accent/60",
     icon: "h-5 w-5 text-accent",
+    name: "text-base text-fg",
+  },
+  ai: {
+    chip: "border border-accent-2/30 bg-accent-2/10 px-5 py-3 hover:border-accent-2/60",
+    icon: "h-5 w-5 text-accent-2",
     name: "text-base text-fg",
   },
   familiar: {
@@ -126,9 +132,11 @@ const TechStack = () => {
               {tier.label}
             </motion.h3>
             <motion.div variants={stagger(0.05)} className="flex flex-wrap gap-3">
-              {tier.items.map((item) => (
-                <Chip key={item.name} {...item} tier={tier.key} />
-              ))}
+              {[...tier.items]
+                .sort((a, b) => b.name.localeCompare(a.name))
+                .map((item) => (
+                  <Chip key={item.name} {...item} tier={tier.key} />
+                ))}
             </motion.div>
           </motion.div>
         ))}

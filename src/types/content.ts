@@ -4,7 +4,7 @@ import type { IconType } from "react-icons";
 // single component lives next to that component.
 
 export type TechItem = { name: string; icon: IconType | null };
-export type TechTierKey = "daily" | "familiar";
+export type TechTierKey = "daily" | "ai" | "familiar";
 export type TechTier = { key: TechTierKey; label: string; items: TechItem[] };
 
 export type Stat = { value: number; suffix: string; label: string };
@@ -45,7 +45,18 @@ export type ArchitectureEdge = readonly [ArchitectureNodeId, ArchitectureNodeId]
 
 export type AiPoint = { label: string; description: string };
 
-export type AiExperience = { intro: string; points: AiPoint[] };
+export type AiFlowStep = { title: string; detail: string };
+
+export type AiExperience = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  points: AiPoint[];
+  /** Stages of the guideline pipeline, in order, drawn by the animated flow on the right. */
+  flow: AiFlowStep[];
+  /** Short facts shown under the flow. */
+  flowNotes: string[];
+};
 
 export type JourneyStep = { stage: string; title: string; detail: string };
 

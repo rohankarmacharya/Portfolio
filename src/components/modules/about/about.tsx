@@ -63,13 +63,17 @@ const About = () => {
               Over the past few years I&apos;ve built enterprise applications and backend services designed to
               work today and still make sense years from now.
             </motion.p>
+            <motion.p variants={fadeUp}>
+              Now I&apos;m bringing the same care to applied AI. I build assistants, RAG pipelines, AI agents
+              and MCP integrations that connect language models to real tools and hold up in production.
+            </motion.p>
           </motion.div>
 
           <motion.ul variants={stagger(0.08)} className="flex max-w-xl flex-col gap-3">
             {[
               "Based in Lalitpur, Nepal",
               "Backend-first, frontend-fluent",
-              "Currently focused on Node.js, AI backends & automations",
+              "Currently focused on LLMs, RAG, AI agents & MCP",
             ].map((fact) => (
               <motion.li
                 key={fact}

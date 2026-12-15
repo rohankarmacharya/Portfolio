@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+
 import { buildContactEmail, singleLine } from "@/components/modules/contact/contact-email";
 import {
   CONTACT_HONEYPOT_FIELD,
@@ -7,6 +9,7 @@ import {
   EMPTY_CONTACT_VALUES,
 } from "@/components/modules/contact/contact-form-state";
 import type { ContactFormState, ContactFormValues } from "@/components/modules/contact/contact-form-state";
+import { isContactSendAllowed } from "@/components/modules/contact/rate-limit";
 import { contactContent } from "@/content/portfolio-data";
 import type { ContactFieldName } from "@/types/content";
 
@@ -40,13 +43,24 @@ function validate(values: ContactFormValues): ContactFormState["fieldErrors"] {
   return errors;
 }
 
+/**
+ * The visitor's IP address. On Vercel, x-forwarded-for is set by the platform (a client can't
+ * spoof it), and its first entry is the client.
+ */
+async function readClientIp(): Promise<string> {
+  const headerList = await headers();
+  const forwarded = headerList.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || headerList.get("x-real-ip") || "unknown";
+}
+
 function isContactField(field: string): field is ContactFieldName {
   return field in EMPTY_CONTACT_VALUES;
 }
 
 /**
  * Sends a contact form submission to my inbox through Resend's REST API.
- * Needs RESEND_API_KEY and CONTACT_TO_EMAIL; CONTACT_FROM_EMAIL is optional.
+ * Needs RESEND_API_KEY and CONTACT_TO_EMAIL; CONTACT_FROM_EMAIL is optional. Rate limiting uses
+ * Upstash Redis when its credentials are set (see rate-limit.ts).
  */
 export async function sendMessage(
   _previous: ContactFormState,
@@ -74,6 +88,10 @@ export async function sendMessage(
   if (!apiKey || !to) {
     console.error("Contact form: RESEND_API_KEY or CONTACT_TO_EMAIL is not set.");
     return { status: "error", values, fieldErrors: {} };
+  }
+
+  if (!(await isContactSendAllowed(await readClientIp()))) {
+    return { status: "rate-limited", values, fieldErrors: {} };
   }
 
   const notification = buildContactEmail(values, process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM, new Date());

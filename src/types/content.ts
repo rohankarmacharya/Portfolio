@@ -110,6 +110,8 @@ export type ContactContent = {
   errorMessage: string;
   /** Shown above the form when one or more fields don't pass server-side validation. */
   invalidMessage: string;
+  /** Shown when a visitor, or the site as a whole, has sent too many messages for now. */
+  rateLimitedMessage: string;
   /** Per-field validation messages. */
   fieldErrors: { required: string; invalidEmail: string; tooLong: string };
   notification: ContactNotificationCopy;

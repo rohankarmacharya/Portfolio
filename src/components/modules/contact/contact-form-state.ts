@@ -6,7 +6,7 @@ import type { ContactFieldName } from "@/types/content";
 export type ContactFormValues = Record<ContactFieldName, string>;
 
 export type ContactFormState = {
-  status: "idle" | "success" | "invalid" | "error";
+  status: "idle" | "success" | "invalid" | "rate-limited" | "error";
   /** Field values sent back after a failed send, so the form refills instead of clearing. */
   values: ContactFormValues;
   fieldErrors: Partial<Record<ContactFieldName, string>>;

@@ -46,7 +46,14 @@ The contact form emails messages through [Resend](https://resend.com/). Copy `.e
 | `CONTACT_TO_EMAIL`   | Yes      | Inbox that receives messages. With Resend's test sender, it must be your Resend account email     |
 | `CONTACT_FROM_EMAIL` | No       | Sender address (address only) on a domain verified in Resend. Defaults to `onboarding@resend.dev` |
 
-Without these, the rest of the site works and the form shows an error asking people to email directly. On Vercel, add the same keys under Project Settings, Environment Variables.
+The form is rate limited (3 messages per visitor every 10 minutes, 50 a day in total) with Upstash Redis:
+
+| Variable                                                   | Required    | What it is                                                                 |
+| ---------------------------------------------------------- | ----------- | -------------------------------------------------------------------------- |
+| `KV_REST_API_URL` and `KV_REST_API_TOKEN`                  | Recommended | Set automatically when you add Upstash for Redis from Vercel's Storage tab |
+| or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` | Recommended | The same credentials, as shown in the Upstash console                      |
+
+Without the Resend keys, the rest of the site works and the form shows an error asking people to email directly. Without the Upstash keys, the form still sends, just without rate limiting. On Vercel, add the same keys under Project Settings, Environment Variables.
 
 ## Project structure
 
@@ -76,7 +83,7 @@ All copy and data live in `src/content/`, so updating a project, a tech stack it
 - Tech stack in three tiers: daily drivers, applied AI and familiar with
 - Command palette (`Ctrl+K` or `Cmd+K`) for jumping between sections
 - Light and dark themes, a scroll progress bar and keyboard-friendly navigation
-- Contact form that sends through a server action and Resend, with server-side validation and a honeypot spam trap
+- Contact form that sends through a server action and Resend, with server-side validation, a honeypot spam trap and rate limiting
 
 ## Contributing conventions
 

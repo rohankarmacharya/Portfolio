@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
 
 import { commandActions } from "@/content/portfolio-data";
+import { SITE } from "@/content/site";
 import type { CommandAction } from "@/types/content";
 
 const scrollToSection = (id: string) => {
@@ -20,8 +21,8 @@ const toggleTheme = () => {
 
 const downloadResume = () => {
   const a = document.createElement("a");
-  a.href = "/resume/Rohan_Karmacharya_Resume.pdf";
-  a.download = "Rohan_Karmacharya_Resume.pdf";
+  a.href = SITE.resume.path;
+  a.download = SITE.resume.fileName;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   a.click();
@@ -38,7 +39,7 @@ const PaletteDialog = ({ onClose }: PaletteDialogProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const copyEmail = () => {
-    navigator.clipboard?.writeText("rohankarmacharya.biz@gmail.com").then(() => {
+    navigator.clipboard?.writeText(SITE.email).then(() => {
       setCopyState("copied");
       setTimeout(() => setCopyState("idle"), 1500);
     });

@@ -133,3 +133,31 @@ export type ContactNotificationCopy = {
   replyButton: string;
   footer: string;
 };
+
+/** Site-wide identity and config: page metadata, structured data, the sitemap and résumé links. */
+export type SiteConfig = {
+  name: string;
+  /** Canonical origin, no trailing slash. */
+  url: string;
+  title: string;
+  description: string;
+  jobTitle: string;
+  email: string;
+  /** Open Graph locale, e.g. "en_US". */
+  locale: string;
+  twitterHandle: string;
+  resume: { path: string; fileName: string };
+  /** Topics for the Person structured data. */
+  knowsAbout: readonly string[];
+};
+
+export type SocialProfiles = Record<"github" | "linkedin" | "instagram" | "facebook" | "x", string>;
+
+/** Text drawn on the generated Open Graph image (the link preview card). */
+export type OgImageCopy = {
+  alt: string;
+  eyebrow: string;
+  taglineLead: string;
+  taglineTrail: string;
+  chips: readonly string[];
+};

@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 
+import { OG_IMAGE, SITE } from "@/content/site";
+
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-const CHIPS = ["Go", "Node.js", "TypeScript", "PostgreSQL", "RBAC", "Docker"];
+export const alt = OG_IMAGE.alt;
 
 export default async function Image() {
   return new ImageResponse(
@@ -29,20 +30,20 @@ export default async function Image() {
           marginBottom: 28,
         }}
       >
-        Backend Developer
+        {OG_IMAGE.eyebrow}
       </div>
 
       <div style={{ display: "flex", fontSize: 88, fontWeight: 700, color: "#f3f4f8", lineHeight: 1.05 }}>
-        Rohan Karmacharya
+        {SITE.name}
       </div>
 
       <div style={{ display: "flex", fontSize: 40, fontWeight: 600, marginTop: 18 }}>
-        <span style={{ color: "#8b7bff" }}>Clean architecture.&nbsp;</span>
-        <span style={{ color: "#35d0c0" }}>Scalable systems.</span>
+        <span style={{ color: "#8b7bff" }}>{OG_IMAGE.taglineLead}&nbsp;</span>
+        <span style={{ color: "#35d0c0" }}>{OG_IMAGE.taglineTrail}</span>
       </div>
 
       <div style={{ display: "flex", marginTop: 56, gap: 16 }}>
-        {CHIPS.map((chip) => (
+        {OG_IMAGE.chips.map((chip) => (
           <div
             key={chip}
             style={{

@@ -24,6 +24,7 @@ import {
   SiGrafana,
 } from "react-icons/si";
 
+import { SITE, SOCIAL_PROFILES } from "@/content/site";
 import type {
   AiExperience,
   ArchitectureEdge,
@@ -407,7 +408,7 @@ export const commandActions = (helpers?: CommandActionHelpers): CommandAction[] 
   { id: "theme", label: "Toggle theme", action: helpers?.toggleTheme },
   { id: "email", label: "Copy email address", action: helpers?.copyEmail },
   { id: "resume", label: "Download résumé", action: helpers?.downloadResume },
-  { id: "github", label: "Open GitHub profile", href: "https://github.com/rohankarmacharya" },
+  { id: "github", label: "Open GitHub profile", href: SOCIAL_PROFILES.github },
 ];
 
 // Contact section: heading, form copy and the messages the form shows after a send.
@@ -416,7 +417,7 @@ export const contactContent: ContactContent = {
   title: "Let's build something reliable",
   intro:
     "Have a backend, API, or AI feature you need designed or untangled? Fill out the form below and I'll get back to you as soon as possible.",
-  email: "rohankarmacharya.biz@gmail.com",
+  email: SITE.email,
   fields: {
     name: { label: "Full name", placeholder: "Enter your name" },
     email: { label: "Email address", placeholder: "you@example.com" },

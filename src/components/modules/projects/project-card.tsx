@@ -37,7 +37,7 @@ const ProjectCard = ({ project, index, total, onOpen }: ProjectCardProps) => {
     <motion.div
       {...revealOnScroll}
       variants={stagger(0.1)}
-      className={`flex flex-col ${isVisualOnRight ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-10 border-b border-border py-14 last:border-b-0 lg:gap-16`}
+      className={`flex flex-col ${isVisualOnRight ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-10 border-b border-border py-10 last:border-b-0 max-lg:last:pb-0 lg:gap-16 lg:py-14`}
     >
       <motion.div variants={fadeUp} className="w-full lg:w-3/5">
         <span className="font-mono text-xs text-fg-muted">

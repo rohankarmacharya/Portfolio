@@ -18,6 +18,7 @@ const STATUS_MESSAGE: Record<ContactFormState["status"], string> = {
   idle: "",
   success: contactContent.successMessage,
   invalid: contactContent.invalidMessage,
+  "rate-limited": contactContent.rateLimitedMessage,
   error: contactContent.errorMessage,
 };
 

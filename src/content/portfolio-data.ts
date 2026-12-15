@@ -429,6 +429,8 @@ export const contactContent: ContactContent = {
   successMessage: "Thanks, your message is on its way. I'll reply to the email you gave.",
   errorMessage: "Something went wrong and your message wasn't sent. Please email me directly instead.",
   invalidMessage: "Please fix the highlighted fields and try again.",
+  rateLimitedMessage:
+    "You've sent a few messages in a short time. Please try again in a few minutes, or email me directly.",
   fieldErrors: {
     required: "This field is required.",
     invalidEmail: "Enter a valid email address.",

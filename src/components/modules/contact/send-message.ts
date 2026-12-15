@@ -1,5 +1,6 @@
 "use server";
 
+import { buildContactEmail, singleLine } from "@/components/modules/contact/contact-email";
 import {
   CONTACT_HONEYPOT_FIELD,
   CONTACT_MAX_LENGTH,
@@ -11,8 +12,9 @@ import type { ContactFieldName } from "@/types/content";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 // Resend's shared test sender. It works without a verified domain, but only delivers to the
-// address the Resend account was created with. Set CONTACT_FROM_EMAIL once a domain is verified.
-const DEFAULT_FROM = "Portfolio contact <onboarding@resend.dev>";
+// address the Resend account was created with. Set CONTACT_FROM_EMAIL (a bare address) once a
+// domain is verified. The display name is added by buildContactEmail.
+const DEFAULT_FROM = "onboarding@resend.dev";
 const SEND_TIMEOUT_MS = 10_000;
 const REQUIRED_FIELDS: ContactFieldName[] = ["name", "email", "message"];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,11 +42,6 @@ function validate(values: ContactFormValues): ContactFormState["fieldErrors"] {
 
 function isContactField(field: string): field is ContactFieldName {
   return field in EMPTY_CONTACT_VALUES;
-}
-
-/** Email header values must stay on one line. */
-function singleLine(value: string): string {
-  return value.replace(/[\r\n]+/g, " ");
 }
 
 /**
@@ -79,25 +76,19 @@ export async function sendMessage(
     return { status: "error", values, fieldErrors: {} };
   }
 
-  const subject = singleLine(`Portfolio: ${values.subject || "New message"} (from ${values.name})`);
-  const text = [
-    `Name: ${values.name}`,
-    `Email: ${values.email}`,
-    `Subject: ${values.subject || "none"}`,
-    "",
-    values.message,
-  ].join("\n");
+  const notification = buildContactEmail(values, process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM, new Date());
 
   try {
     const response = await fetch(RESEND_ENDPOINT, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+        from: notification.from,
         to: [to],
         reply_to: singleLine(values.email),
-        subject,
-        text,
+        subject: notification.subject,
+        html: notification.html,
+        text: notification.text,
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });

@@ -30,6 +30,7 @@ import type {
   ArchitectureNode,
   CommandAction,
   CommandActionHelpers,
+  ContactContent,
   HeroFloatingTag,
   JourneyStep,
   PersonalProject,
@@ -408,3 +409,29 @@ export const commandActions = (helpers?: CommandActionHelpers): CommandAction[] 
   { id: "resume", label: "Download résumé", action: helpers?.downloadResume },
   { id: "github", label: "Open GitHub profile", href: "https://github.com/rohankarmacharya" },
 ];
+
+// Contact section: heading, form copy and the messages the form shows after a send.
+export const contactContent: ContactContent = {
+  eyebrow: "Get in touch",
+  title: "Let's build something reliable",
+  intro:
+    "Have a backend, API, or AI feature you need designed or untangled? Fill out the form below and I'll get back to you as soon as possible.",
+  email: "rohankarmacharya.biz@gmail.com",
+  fields: {
+    name: { label: "Full name", placeholder: "Enter your name" },
+    email: { label: "Email address", placeholder: "you@example.com" },
+    subject: { label: "Subject", placeholder: "Let's build something great" },
+    message: { label: "Message", placeholder: "Tell me a bit about what you have in mind..." },
+  },
+  responseNote: "I typically respond within 24–48 hours.",
+  submitLabel: "Send message",
+  sendingLabel: "Sending...",
+  successMessage: "Thanks, your message is on its way. I'll reply to the email you gave.",
+  errorMessage: "Something went wrong and your message wasn't sent. Please email me directly instead.",
+  invalidMessage: "Please fix the highlighted fields and try again.",
+  fieldErrors: {
+    required: "This field is required.",
+    invalidEmail: "Enter a valid email address.",
+    tooLong: "This is too long. Please shorten it.",
+  },
+};

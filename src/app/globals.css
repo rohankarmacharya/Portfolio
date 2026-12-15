@@ -14,6 +14,7 @@
   --color-accent-2: #12968a;
   --color-accent-soft: rgba(109, 90, 239, 0.08);
   --color-accent-fg: #ffffff;
+  --color-danger: #c42b2b;
 
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
@@ -30,6 +31,7 @@
   --color-accent-2: #35d0c0;
   --color-accent-soft: rgba(139, 123, 255, 0.12);
   --color-accent-fg: #07080c;
+  --color-danger: #ff8a8a;
 }
 
 /* Tallest navbar height (82px on desktop) plus a small gap. Section anchors use it as their

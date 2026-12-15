@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>RK</title>
+  <defs>
+    <!-- The site's two accents (accent and accent-2 in globals.css), corner to corner. -->
+    <linearGradient id="rk-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d5aef" />
+      <stop offset="1" stop-color="#12968a" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#rk-bg)" />
+  <!-- "RK" drawn as strokes, not text, so it looks the same without any font installed. -->
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 46V18h10a8 8 0 0 1 0 16H14M23 34l8 12" />
+    <path d="M39 18v28M50 18 40.5 32 50 46" />
+  </g>
+</svg>

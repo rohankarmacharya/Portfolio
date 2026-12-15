@@ -3,6 +3,9 @@ import { Outfit, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
+import { assets } from "@/assets/assets";
+import { SITE, SOCIAL_PROFILES } from "@/content/site";
+
 import "./globals.css";
 
 const outfit = Outfit({
@@ -16,24 +19,69 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const TITLE = "Rohan Karmacharya | Backend Developer";
-const DESCRIPTION =
-  "Portfolio of Rohan Karmacharya, a backend developer moving into applied AI engineering. Production APIs with TypeScript, NestJS and Supabase, and now LLM apps, RAG pipelines, AI agents and MCP integrations.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rohankarmacharya.com.np"),
-  title: TITLE,
-  description: DESCRIPTION,
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SITE.title,
+    description: SITE.description,
+    url: "/",
+    siteName: SITE.name,
+    locale: SITE.locale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SITE.title,
+    description: SITE.description,
+    creator: SITE.twitterHandle,
   },
+};
+
+// Structured data for search engines: the site, and the person it's about. `sameAs` links my
+// profiles so Google can connect them to this site, and `@id`s let the three entries reference
+// each other. See https://developers.google.com/search/docs/appearance/structured-data/profile-page
+const PERSON_ID = `${SITE.url}/#person`;
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      inLanguage: "en-US",
+      publisher: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE.url}/#profile`,
+      url: SITE.url,
+      name: SITE.title,
+      mainEntity: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: SITE.name,
+      url: SITE.url,
+      jobTitle: SITE.jobTitle,
+      email: `mailto:${SITE.email}`,
+      image: new URL(assets.profile_img.src, SITE.url).href,
+      sameAs: Object.values(SOCIAL_PROFILES),
+      knowsAbout: SITE.knowsAbout,
+    },
+  ],
 };
 
 const THEME_INIT_SCRIPT = `
@@ -58,6 +106,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         className={`${outfit.className} ${jetbrainsMono.variable} overflow-x-hidden bg-bg leading-8 text-fg antialiased transition-colors duration-300`}
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          // JSON-LD is data, not code. Escaping "<" keeps any value from closing the script tag.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>

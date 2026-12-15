@@ -8,6 +8,7 @@ import { assets } from "@/assets/assets";
 import AuroraBackground from "@/components/shared/aurora-background";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
 import { heroLines, heroFloatingTags } from "@/content/portfolio-data";
+import { SITE } from "@/content/site";
 import { fadeUp, stagger, blurIn, EASE } from "@/lib/motion/variants";
 import { cn } from "@/lib/utils/classnames";
 
@@ -172,8 +173,8 @@ const Hero = () => {
 
           <MagneticButton
             as="a"
-            href="/resume/Rohan_Karmacharya_Resume.pdf"
-            download="Rohan_Karmacharya_Resume.pdf"
+            href={SITE.resume.path}
+            download={SITE.resume.fileName}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 rounded-full border border-border px-9 py-3 font-medium transition-colors duration-300 hover:border-accent hover:text-accent"

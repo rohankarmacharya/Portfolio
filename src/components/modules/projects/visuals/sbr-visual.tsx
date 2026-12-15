@@ -15,8 +15,12 @@ const CHART_START = 128;
 const CHART_END = 180;
 const CHART_LABEL = { x: 154, label: "Statistics" };
 const BAR_LIFT = 6;
+// The chart's y-axis reaches the tallest bar at its peak, so the flow line meets the chart there.
+const CHART_TOP = CHART.baseY - Math.max(...CHART.heights) - BAR_LIFT;
 const PULSE_DURATION = 2.4;
 const PULSES = [0, 1, 2];
+// A pulse fades in, passes the check, stays visible until it reaches the chart's axis, then fades.
+const PULSE_TIMES = [0, 0.4, 0.8, 1];
 
 const SbrVisual = () => {
   const reduce = useReducedMotion();
@@ -40,9 +44,10 @@ const SbrVisual = () => {
               r="2.5"
               cy={FLOW_Y}
               fill="var(--color-accent)"
-              animate={{ cx: [recordsEnd, VERIFY.x, CHART_START], opacity: [0, 1, 0] }}
+              animate={{ cx: [recordsEnd, VERIFY.x, CHART_START, CHART_START], opacity: [0, 1, 1, 0] }}
               transition={{
                 duration: PULSE_DURATION,
+                times: PULSE_TIMES,
                 repeat: Infinity,
                 ease: "linear",
                 delay: (i * PULSE_DURATION) / PULSES.length,
@@ -94,13 +99,13 @@ const SbrVisual = () => {
         strokeLinejoin="round"
       />
 
-      <line
-        x1={CHART_START}
-        y1={CHART.baseY}
-        x2={CHART_END}
-        y2={CHART.baseY}
+      {/* Chart axes: up the left side, where the flow line arrives, and along the baseline */}
+      <path
+        d={`M${CHART_START} ${CHART_TOP} V${CHART.baseY} H${CHART_END}`}
+        fill="none"
         stroke="var(--color-border)"
         strokeWidth="1.5"
+        strokeLinejoin="round"
       />
       {CHART.bars.map((x, i) => {
         const h = CHART.heights[i] ?? 0;

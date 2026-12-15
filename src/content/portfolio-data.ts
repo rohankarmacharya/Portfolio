@@ -434,4 +434,17 @@ export const contactContent: ContactContent = {
     invalidEmail: "Enter a valid email address.",
     tooLong: "This is too long. Please shorten it.",
   },
+  notification: {
+    senderSuffix: "via Portfolio",
+    subjectPrefix: "New inquiry from",
+    eyebrow: "Portfolio contact form",
+    headingPrefix: "New message from",
+    intro: "Someone reached out through the contact form on your portfolio. Their details are below.",
+    receivedLabel: "Received",
+    messageLabel: "Message",
+    noSubject: "No subject",
+    replyButton: "Reply by email",
+    footer:
+      "Sent from the contact form on your portfolio. Replying to this email goes straight to the sender.",
+  },
 };

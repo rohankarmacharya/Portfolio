@@ -112,4 +112,22 @@ export type ContactContent = {
   invalidMessage: string;
   /** Per-field validation messages. */
   fieldErrors: { required: string; invalidEmail: string; tooLong: string };
+  notification: ContactNotificationCopy;
+};
+
+/** Copy for the email I receive when someone sends the contact form. Field labels come from `fields`. */
+export type ContactNotificationCopy = {
+  /** The sender shows as "<visitor name> via <senderSuffix>". */
+  senderSuffix: string;
+  /** The subject line is "<subjectPrefix> <visitor name>", plus ": <their subject>" when they gave one. */
+  subjectPrefix: string;
+  eyebrow: string;
+  /** The heading is "<headingPrefix> <visitor name>". */
+  headingPrefix: string;
+  intro: string;
+  receivedLabel: string;
+  messageLabel: string;
+  noSubject: string;
+  replyButton: string;
+  footer: string;
 };

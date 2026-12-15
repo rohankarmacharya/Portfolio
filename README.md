@@ -40,11 +40,11 @@ A change is done only when `make check` passes.
 
 The contact form emails messages through [Resend](https://resend.com/). Copy `.env.example` to `.env.local` and fill it in:
 
-| Variable             | Required | What it is                                                                                    |
-| -------------------- | -------- | --------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`     | Yes      | Resend API key with sending access                                                            |
-| `CONTACT_TO_EMAIL`   | Yes      | Inbox that receives messages. With Resend's test sender, it must be your Resend account email |
-| `CONTACT_FROM_EMAIL` | No       | Sender on a domain verified in Resend. Defaults to `onboarding@resend.dev`                    |
+| Variable             | Required | What it is                                                                                        |
+| -------------------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | Yes      | Resend API key with sending access                                                                |
+| `CONTACT_TO_EMAIL`   | Yes      | Inbox that receives messages. With Resend's test sender, it must be your Resend account email     |
+| `CONTACT_FROM_EMAIL` | No       | Sender address (address only) on a domain verified in Resend. Defaults to `onboarding@resend.dev` |
 
 Without these, the rest of the site works and the form shows an error asking people to email directly. On Vercel, add the same keys under Project Settings, Environment Variables.
 

@@ -47,7 +47,7 @@ const Contact = () => {
             href={`https://mail.google.com/mail/?view=cm&to=${email}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 font-mono text-fg-muted transition-colors duration-300 hover:text-accent"
+            className="flex items-center gap-2 font-brand text-fg-muted transition-colors duration-300 hover:text-accent"
           >
             <Image src={assets.mail_icon} alt="" className="w-5 dark:invert" />
             {email}

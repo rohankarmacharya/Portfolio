@@ -83,7 +83,7 @@ const Navbar = () => {
               <li key={id} className="relative">
                 <button
                   onClick={() => scrollToSection(id)}
-                  className={`relative z-10 cursor-pointer rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
+                  className={`relative z-10 cursor-pointer rounded-full px-3 py-2 text-sm transition-colors duration-300 xl:px-4 ${
                     active === id ? "text-accent-fg" : "text-fg-muted hover:text-fg"
                   }`}
                 >

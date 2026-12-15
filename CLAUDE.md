@@ -52,7 +52,13 @@ There is no API or database layer in this repo, so there are no rules for them.
 
 ## Git workflow
 
-- **Claude never runs `git add`, `git commit`, `git push`, or anything that rewrites history** (`reset`, `rebase`, `commit --amend`, `merge`). It doesn't switch branches either. The owner stages, commits and pushes every change.
+- **Claude never runs `git add`, `git commit`, `git push`, or anything that rewrites history** (`reset`, `rebase`, `commit --amend`, `merge`). The owner stages, commits and pushes every change.
+- **Never change files on `main`.** Before the first edit of a task, run `git branch --show-current`:
+  - On `main`: create a feature branch from the latest `main` first, then make the changes there:
+    `git fetch origin main && git switch -c <type>/<short-name> origin/main && git branch --unset-upstream`.
+    `<type>` is a commit type (`feat`, `fix`, `style`, `chore`, `docs`, ...) and `<short-name>` is kebab-case, e.g. `feat/contact-form`. Unsetting the upstream stops a later `git push` from targeting `main`.
+  - On a feature branch: keep working there if it is the branch for this task. If it belongs to another task, say so and ask before changing anything.
+  - Creating a new feature branch is the only branch command Claude runs. It never switches to, deletes or renames existing branches.
 - Claude leaves its changes uncommitted in the working tree. When a change is done, it ends with a suggested commit message that passes the commit-msg hook (see "Commit messages" below), e.g. `refactor: extract section heading and replace 9 inline headings`.
 
 ### Commit messages
@@ -71,7 +77,7 @@ Husky runs `commitlint` on every commit (`commitlint.config.mjs`). A message tha
 - **`commit-msg`:** runs the rules above.
 - **`pre-push`:** runs `make check` (lint, format check and production build). A push is blocked when any of them fails. Fix the cause. Never bypass with `--no-verify`.
 - Hooks install on `npm install`/`npm ci` through the `prepare` script.
-- Before editing, check the current branch (`git branch --show-current`). If it isn't the branch agreed for the task, say so before making changes.
+- Before editing, check the current branch (see "Never change files on `main`" above).
 
 ## Folder structure
 

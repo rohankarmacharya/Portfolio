@@ -42,7 +42,7 @@ const Hero = () => {
               <motion.span
                 key={tag.name}
                 className={cn(
-                  "glass-panel absolute rounded-full border border-border px-3 py-1.5 font-mono text-xs text-fg shadow-sm",
+                  "glass-panel absolute rounded-full border border-border px-3 py-1.5 font-brand text-xs text-fg shadow-sm",
                   !tag.isCore && "[@media(max-height:599px)]:hidden",
                 )}
                 style={{ top: `${y * 100}%`, [side]: `${x * 100}%` }}

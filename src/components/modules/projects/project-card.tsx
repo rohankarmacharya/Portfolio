@@ -28,22 +28,17 @@ export type ProjectCardProps = {
 
 const ProjectCard = ({ project, index, total, onOpen }: ProjectCardProps) => {
   const Visual = VISUALS[project.visual];
-  const reversed = index % 2 === 1;
+  const isVisualOnRight = index % 2 === 1;
 
+  // The text comes first in the markup, so on narrow screens each project reads number, title,
+  // description and then its own visual, and the visual can't be mistaken for the previous
+  // project's. From lg the row direction puts the visual on the left or right, alternating.
   return (
     <motion.div
       {...revealOnScroll}
       variants={stagger(0.1)}
-      className={`flex flex-col ${reversed ? "lg:flex-row-reverse" : "lg:flex-row"} items-center gap-10 border-b border-border py-14 last:border-b-0 lg:gap-16`}
+      className={`flex flex-col ${isVisualOnRight ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-10 border-b border-border py-14 last:border-b-0 lg:gap-16`}
     >
-      <motion.div variants={fadeUp} className="w-full shrink-0 lg:w-2/5">
-        {Visual && (
-          <VisualFrame>
-            <Visual />
-          </VisualFrame>
-        )}
-      </motion.div>
-
       <motion.div variants={fadeUp} className="w-full lg:w-3/5">
         <span className="font-mono text-xs text-fg-muted">
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
@@ -75,6 +70,14 @@ const ProjectCard = ({ project, index, total, onOpen }: ProjectCardProps) => {
             />
           </svg>
         </button>
+      </motion.div>
+
+      <motion.div variants={fadeUp} className="w-full shrink-0 lg:w-2/5">
+        {Visual && (
+          <VisualFrame>
+            <Visual />
+          </VisualFrame>
+        )}
       </motion.div>
     </motion.div>
   );

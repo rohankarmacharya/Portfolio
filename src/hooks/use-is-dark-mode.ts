@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 // Reads the `dark` class on <html>, kept in sync across every component that
-// needs it (Navbar/Footer logo, ThemeToggle icon) via a single MutationObserver
+// needs it (the ThemeToggle icon) via a single MutationObserver
 // instead of each component polling document on its own mount.
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);

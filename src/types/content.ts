@@ -137,6 +137,9 @@ export type ContactNotificationCopy = {
 /** Site-wide identity and config: page metadata, structured data, the sitemap and résumé links. */
 export type SiteConfig = {
   name: string;
+  /** The two parts of `name`, styled separately in the header wordmark. */
+  givenName: string;
+  familyName: string;
   /** Canonical origin, no trailing slash. */
   url: string;
   title: string;

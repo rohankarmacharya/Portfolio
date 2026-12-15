@@ -2,8 +2,13 @@ import type { OgImageCopy, SiteConfig, SocialProfiles } from "@/types/content";
 
 // Site-wide config. Page metadata, structured data, the sitemap, robots.txt and every link to the
 // résumé or a social profile read from here, so each value is defined once.
+const GIVEN_NAME = "Rohan";
+const FAMILY_NAME = "Karmacharya";
+
 export const SITE = {
-  name: "Rohan Karmacharya",
+  name: `${GIVEN_NAME} ${FAMILY_NAME}`,
+  givenName: GIVEN_NAME,
+  familyName: FAMILY_NAME,
   url: "https://rohankarmacharya.com.np",
   title: "Rohan Karmacharya | Backend Developer",
   description:

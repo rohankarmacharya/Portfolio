@@ -155,7 +155,7 @@ Keep this list current. When you add a primitive or shared component, add a line
 
 **shared/** (default export plus a named `…Props` type)
 
-- `Section` (`shared/layout/section.tsx`): full-width `<section>` band with the site gutter and `scroll-mt-20`. Props: `tone` `default | soft`, `compact`, plus `<section>` props (`id` makes it a nav anchor, `className` for extras like `overflow-hidden`). Server-safe.
+- `Section` (`shared/layout/section.tsx`): full-width `<section>` band with the site gutter, the scroll offset and the vertical padding (one tighter value for every section on phones, so gaps between sections match). Props: `tone` `default | soft`, `compact` (less padding from `sm` up), plus `<section>` props (`id` makes it a nav anchor, `className` for extras like `overflow-hidden`). Server-safe.
 - _(planned)_ `SectionHeading` (`shared/section-heading.tsx`): eyebrow, `h2` and description. Props API to be agreed before it is built.
 - `revealOnScroll` (`lib/motion/variants.ts`, a constant, not a component): `<motion.h2 {...revealOnScroll} variants={fadeUp}>` plays the `hidden` to `show` variants once, when the element scrolls into view. It replaced a planned `Reveal` wrapper, because it is only three props and a wrapper would need polymorphic typing for `p`, `h2`, `div` and `ul`.
 - _(planned)_ `AnimatedCard` (`shared/motion/animated-card.tsx`): `Card` that takes part in a reveal stagger and lifts on hover.

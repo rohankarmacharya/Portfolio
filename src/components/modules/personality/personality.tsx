@@ -81,7 +81,9 @@ const MOTIFS = { music: Waveform, cinematography: Aperture, fragrance: ScentWisp
 
 const Personality = () => {
   return (
-    <Section compact>
+    // On phones this short strip sits close under Personal projects, which shares its background,
+    // so a full section gap reads as too wide there.
+    <Section compact className="max-sm:pt-4">
       <motion.p
         {...revealOnScroll}
         variants={fadeUp}

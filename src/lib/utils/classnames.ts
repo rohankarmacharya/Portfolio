@@ -1,6 +1,11 @@
 import { clsx } from "clsx";
 import type { ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// Custom non-color @theme tokens from globals.css. `font-brand` is a font family.
+const twMerge = extendTailwindMerge({
+  extend: { theme: { font: ["brand"] } },
+});
 
 /**
  * Joins class names and resolves Tailwind conflicts, so a caller's `className` wins over a

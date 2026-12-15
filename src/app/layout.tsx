@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
@@ -19,6 +19,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+});
+
+// Brand font (the font-brand token) for a few accents: the name wordmark, the hero's floating tech
+// badges and the contact email. They only need these two weights.
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-outfit",
 });
 
 export const metadata: Metadata = {
@@ -100,7 +108,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <head>

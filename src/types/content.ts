@@ -88,3 +88,28 @@ export type CommandAction = {
   href?: string;
   action?: () => void;
 };
+
+export type ContactFieldName = "name" | "email" | "subject" | "message";
+
+export type ContactFieldCopy = { label: string; placeholder: string };
+
+export type ContactContent = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  /** Shown as a direct link under the form, and used as the fallback when sending fails. */
+  email: string;
+  fields: Record<ContactFieldName, ContactFieldCopy>;
+  /** Small note next to the submit button. */
+  responseNote: string;
+  submitLabel: string;
+  /** Submit button label while the message is being sent. */
+  sendingLabel: string;
+  successMessage: string;
+  /** Shown when the server can't send the message. Points people to the email link instead. */
+  errorMessage: string;
+  /** Shown above the form when one or more fields don't pass server-side validation. */
+  invalidMessage: string;
+  /** Per-field validation messages. */
+  fieldErrors: { required: string; invalidEmail: string; tooLong: string };
+};

@@ -36,6 +36,18 @@ make dev       # start the dev server on http://localhost:3000
 
 A change is done only when `make check` passes.
 
+### Environment variables
+
+The contact form emails messages through [Resend](https://resend.com/). Copy `.env.example` to `.env.local` and fill it in:
+
+| Variable             | Required | What it is                                                                                    |
+| -------------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | Yes      | Resend API key with sending access                                                            |
+| `CONTACT_TO_EMAIL`   | Yes      | Inbox that receives messages. With Resend's test sender, it must be your Resend account email |
+| `CONTACT_FROM_EMAIL` | No       | Sender on a domain verified in Resend. Defaults to `onboarding@resend.dev`                    |
+
+Without these, the rest of the site works and the form shows an error asking people to email directly. On Vercel, add the same keys under Project Settings, Environment Variables.
+
 ## Project structure
 
 ```text
@@ -64,8 +76,7 @@ All copy and data live in `src/content/`, so updating a project, a tech stack it
 - Tech stack in three tiers: daily drivers, applied AI and familiar with
 - Command palette (`Ctrl+K` or `Cmd+K`) for jumping between sections
 - Light and dark themes, a scroll progress bar and keyboard-friendly navigation
-
-The contact form is not wired to a backend yet. The email link next to it works.
+- Contact form that sends through a server action and Resend, with server-side validation and a honeypot spam trap
 
 ## Contributing conventions
 

@@ -38,7 +38,8 @@ const LAYOUTS = {
     below: { label: 46, sub: 60 },
   },
   tall: {
-    viewBox: "0 0 320 510",
+    // Starts at y 10, just above the first node's circle, so no empty band sits under the intro.
+    viewBox: "0 10 320 500",
     nodes: {
       client: { x: 70, y: 40, label: "right" },
       gateway: { x: 70, y: 135, label: "right" },

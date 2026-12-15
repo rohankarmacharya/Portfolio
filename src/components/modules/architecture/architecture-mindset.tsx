@@ -30,7 +30,7 @@ const ArchitectureMindset = () => {
       <motion.p
         {...revealOnScroll}
         variants={fadeUp}
-        className="mx-auto mt-5 mb-16 max-w-xl text-center text-fg-muted"
+        className="mx-auto mt-5 mb-10 max-w-xl text-center text-fg-muted sm:mb-16"
       >
         The same shape shows up across every system above: a gateway, an auth layer that actually enforces
         something, a service boundary, and a data layer that doesn&apos;t get hit more than it needs to.

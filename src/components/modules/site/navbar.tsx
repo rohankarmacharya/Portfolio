@@ -1,22 +1,19 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
-import { assets } from "@/assets/assets";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
 import { SECTIONS } from "@/content/sections";
-import useIsDarkMode from "@/hooks/use-is-dark-mode";
 
 import CommandPalette from "./command-palette";
+import SiteLogo from "./site-logo";
 import ThemeToggle from "./theme-toggle";
 
 const Navbar = () => {
   const [isScroll, setIsScroll] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("top");
-  const isDark = useIsDarkMode();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -75,18 +72,13 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center">
           <button onClick={() => scrollToSection("top")} className="cursor-pointer">
-            <Image
-              src={isDark ? assets.logo_dark : assets.logo}
-              alt="Rohan Karmacharya"
-              className="w-24 sm:w-28"
-              priority
-            />
+            <SiteLogo />
           </button>
         </div>
 
-        {/* Desktop Menu */}
+        {/* Desktop Menu: from lg, since below that the full-name logo and the menu don't fit on one row */}
         <div className="flex flex-1 justify-center">
-          <ul className="hidden items-center gap-1 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm md:flex">
+          <ul className="hidden items-center gap-1 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm lg:flex">
             {SECTIONS.map(({ id, label }) => (
               <li key={id} className="relative">
                 <button
@@ -123,7 +115,7 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <button
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-fg md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-fg lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
           >
@@ -150,7 +142,7 @@ const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="fixed top-0 right-0 bottom-0 z-50 flex h-screen w-72 flex-col gap-2 border-l border-border bg-surface px-8 py-20 md:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 flex h-screen w-72 flex-col gap-2 border-l border-border bg-surface px-8 py-20 lg:hidden"
             >
               <button
                 className="absolute top-6 right-6 flex h-8 w-8 items-center justify-center rounded-full border border-border text-fg"

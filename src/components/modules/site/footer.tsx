@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import React, { useEffect } from "react";
 
-import { assets } from "@/assets/assets";
 import { SECTIONS } from "@/content/sections";
 import { SOCIAL_PROFILES } from "@/content/site";
-import useIsDarkMode from "@/hooks/use-is-dark-mode";
+
+import SiteLogo from "./site-logo";
 
 const SOCIALS = [
   {
@@ -43,8 +42,6 @@ const SOCIALS = [
 ];
 
 const Footer = () => {
-  const isDark = useIsDarkMode();
-
   useEffect(() => {
     // Hey, fellow curious dev, thanks for opening devtools.
     console.log(
@@ -63,7 +60,7 @@ const Footer = () => {
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-2">
-            <Image src={isDark ? assets.logo_dark : assets.logo} alt="Rohan Karmacharya" className="w-24" />
+            <SiteLogo />
             <p className="font-mono text-xs text-fg-muted">
               Backend Developer · Applied AI · TypeScript · NestJS
             </p>

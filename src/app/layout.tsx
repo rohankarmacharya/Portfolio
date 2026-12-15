@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
@@ -8,15 +8,17 @@ import { SITE, SOCIAL_PROFILES } from "@/content/site";
 
 import "./globals.css";
 
-const outfit = Outfit({
+// Variable fonts, so every weight the site uses comes from one file each. Their CSS variables go
+// on <html>, the same element as the @theme tokens in globals.css (font-sans, font-mono) that
+// read them; on <body> the tokens would resolve before the variables exist.
+const geistSans = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -96,14 +98,18 @@ const THEME_INIT_SCRIPT = `
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
       </head>
       <body
-        className={`${outfit.className} ${jetbrainsMono.variable} overflow-x-hidden bg-bg leading-8 text-fg antialiased transition-colors duration-300`}
+        className={`overflow-x-hidden bg-bg leading-8 text-fg antialiased transition-colors duration-300`}
         suppressHydrationWarning
       >
         <script

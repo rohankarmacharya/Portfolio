@@ -21,7 +21,7 @@ const DESCRIPTION =
   "Portfolio of Rohan Karmacharya, a backend developer moving into applied AI engineering. Production APIs with TypeScript, NestJS and Supabase, and now LLM apps, RAG pipelines, AI agents and MCP integrations.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://my-portfolio-two-sigma-z37cyvf5yz.vercel.app"),
+  metadataBase: new URL("https://rohankarmacharya.com.np"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {

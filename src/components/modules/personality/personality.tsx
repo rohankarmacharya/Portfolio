@@ -1,14 +1,19 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import React from "react";
+import React, { useRef } from "react";
 
 import Section from "@/components/shared/layout/section";
 import { personalityItems } from "@/content/portfolio-data";
-import { fadeUp, stagger, revealOnScroll } from "@/lib/motion/variants";
+import useIsOnScreen from "@/hooks/use-is-on-screen";
+import { fadeUp, stagger, revealOnScroll, loopWhile } from "@/lib/motion/variants";
 
-const Waveform = () => {
-  const reduce = useReducedMotion();
+type MotifProps = {
+  /** False when reduced motion is on or the strip is off screen: the motif rests instead of looping. */
+  isLooping: boolean;
+};
+
+const Waveform = ({ isLooping }: MotifProps) => {
   const bars = [10, 22, 16, 28, 12, 20, 8];
   return (
     <div className="flex h-14 items-end gap-1.5">
@@ -17,28 +22,26 @@ const Waveform = () => {
           key={i}
           className="w-2 rounded-full bg-accent"
           initial={{ height: h }}
-          animate={reduce ? { height: h } : { height: [h, h + 16, h] }}
-          transition={{
+          animate={isLooping ? { height: [h, h + 16, h] } : { height: h }}
+          transition={loopWhile(isLooping, {
             duration: 1.4,
-            repeat: Infinity,
             repeatType: "mirror",
             delay: i * 0.12,
             ease: "easeInOut",
-          }}
+          })}
         />
       ))}
     </div>
   );
 };
 
-const Aperture = () => {
-  const reduce = useReducedMotion();
+const Aperture = ({ isLooping }: MotifProps) => {
   return (
     <motion.svg
       viewBox="0 0 56 56"
       className="h-14 w-14"
-      animate={reduce ? {} : { rotate: 360 }}
-      transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+      animate={{ rotate: isLooping ? 360 : 0 }}
+      transition={loopWhile(isLooping, { duration: 18, ease: "linear" })}
     >
       {[0, 60, 120, 180, 240, 300].map((angle) => (
         <rect
@@ -58,8 +61,7 @@ const Aperture = () => {
   );
 };
 
-const ScentWisp = () => {
-  const reduce = useReducedMotion();
+const ScentWisp = ({ isLooping }: MotifProps) => {
   return (
     <div className="relative flex h-14 w-14 items-end justify-center">
       {[0, 1, 2].map((i) => (
@@ -68,8 +70,8 @@ const ScentWisp = () => {
           className="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-accent"
           style={{ left: `${20 + i * 14}%` }}
           initial={{ opacity: 0, y: 0 }}
-          animate={reduce ? { opacity: 0.6 } : { opacity: [0, 0.7, 0], y: -34 }}
-          transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.7, ease: "easeOut" }}
+          animate={isLooping ? { opacity: [0, 0.7, 0], y: -34 } : { opacity: 0.6, y: 0 }}
+          transition={loopWhile(isLooping, { duration: 2.6, delay: i * 0.7, ease: "easeOut" })}
         />
       ))}
       <div className="h-9 w-6 rounded-t-sm rounded-b-lg border-2 border-accent" />
@@ -80,6 +82,11 @@ const ScentWisp = () => {
 const MOTIFS = { music: Waveform, cinematography: Aperture, fragrance: ScentWisp };
 
 const Personality = () => {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const isOnScreen = useIsOnScreen(ref);
+  const isLooping = !reduce && isOnScreen;
+
   return (
     // On phones this short strip sits close under Personal projects, which shares its background,
     // so a full section gap reads as too wide there.
@@ -93,6 +100,7 @@ const Personality = () => {
       </motion.p>
 
       <motion.div
+        ref={ref}
         {...revealOnScroll}
         variants={stagger(0.12)}
         className="mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-3"
@@ -106,7 +114,7 @@ const Personality = () => {
               whileHover={{ y: -4 }}
               className="glass-panel flex flex-col items-center gap-4 rounded-2xl p-6 text-center"
             >
-              <Motif />
+              <Motif isLooping={isLooping} />
               <div>
                 <h3 className="mb-1 text-sm font-semibold">{item.label}</h3>
                 <p className="text-xs leading-relaxed text-fg-muted">{item.caption}</p>

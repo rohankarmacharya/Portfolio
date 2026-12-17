@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
 
 import { architectureNodes, architectureEdges } from "@/content/portfolio-data";
+import useIsOnScreen from "@/hooks/use-is-on-screen";
 import { drawPath, fadeUp } from "@/lib/motion/variants";
 import { cn } from "@/lib/utils/classnames";
 import type { ArchitectureNodeId } from "@/types/content";
@@ -61,10 +63,12 @@ export type ArchitectureDiagramProps = {
 
 export default function ArchitectureDiagram({ variant, className }: ArchitectureDiagramProps) {
   const reduce = useReducedMotion();
+  const ref = useRef<SVGSVGElement>(null);
+  const isOnScreen = useIsOnScreen(ref);
   const layout: DiagramLayout = LAYOUTS[variant];
 
   return (
-    <svg viewBox={layout.viewBox} className={cn("h-auto w-full overflow-visible", className)}>
+    <svg ref={ref} viewBox={layout.viewBox} className={cn("h-auto w-full overflow-visible", className)}>
       {architectureEdges.map(([from, to]) => {
         const a = layout.nodes[from];
         const b = layout.nodes[to];
@@ -82,7 +86,9 @@ export default function ArchitectureDiagram({ variant, className }: Architecture
         );
       })}
 
+      {/* Packets are unmounted off screen, so their endless loops stop. */}
       {!reduce &&
+        isOnScreen &&
         architectureEdges.map(([from, to], i) => {
           const a = layout.nodes[from];
           const b = layout.nodes[to];

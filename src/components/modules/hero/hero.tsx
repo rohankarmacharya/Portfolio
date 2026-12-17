@@ -2,19 +2,24 @@
 
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { assets } from "@/assets/assets";
 import AuroraBackground from "@/components/shared/aurora-background";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
 import { heroLines, heroFloatingTags } from "@/content/portfolio-data";
 import { SITE } from "@/content/site";
-import { fadeUp, stagger, blurIn, EASE } from "@/lib/motion/variants";
+import useIsOnScreen from "@/hooks/use-is-on-screen";
+import { fadeUp, stagger, blurIn, EASE, loopWhile } from "@/lib/motion/variants";
 import { cn } from "@/lib/utils/classnames";
 
 const Hero = () => {
   const reduceMotion = useReducedMotion();
   const [lineIndex, setLineIndex] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const isOnScreen = useIsOnScreen(ref);
+  // The endless loops below stop once the hero scrolls out of view.
+  const isLooping = !reduceMotion && isOnScreen;
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -26,6 +31,7 @@ const Hero = () => {
 
   return (
     <div
+      ref={ref}
       id="top"
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden"
     >
@@ -52,7 +58,7 @@ const Hero = () => {
                     ? { opacity: 0.8 }
                     : {
                         opacity: 0.8,
-                        y: [0, -14, 0],
+                        y: isLooping ? [0, -14, 0] : 0,
                       }
                 }
                 transition={
@@ -60,7 +66,7 @@ const Hero = () => {
                     ? { duration: 0.6 }
                     : {
                         opacity: { duration: 0.8, delay: 0.6 + delay },
-                        y: { duration: 6 + i, repeat: Infinity, ease: "easeInOut", delay },
+                        y: loopWhile(isLooping, { duration: 6 + i, ease: "easeInOut", delay }),
                       }
                 }
               >
@@ -84,17 +90,19 @@ const Hero = () => {
           transition={{ duration: 0.9, type: "spring", stiffness: 90, delay: 0.1 }}
           className="relative"
         >
-          {/* Breathing ambient glow */}
+          {/* Breathing ambient glow: a gradient that fades out, since a blur filter that scales
+              every frame is slow to repaint on older phones */}
           <motion.div
-            className="absolute inset-0 rounded-full blur-2xl"
-            style={{ background: "radial-gradient(circle, var(--color-accent), var(--color-accent-2))" }}
+            className="absolute -inset-8 rounded-full"
+            style={{
+              background:
+                "radial-gradient(closest-side, var(--color-accent), var(--color-accent-2) 60%, transparent)",
+            }}
             initial={{ scale: 1.1, opacity: 0.5 }}
             animate={
-              reduceMotion
-                ? { scale: 1.1, opacity: 0.5 }
-                : { scale: [1.1, 1.35, 1.1], opacity: [0.4, 0.7, 0.4] }
+              isLooping ? { scale: [1.1, 1.35, 1.1], opacity: [0.4, 0.7, 0.4] } : { scale: 1.1, opacity: 0.5 }
             }
-            transition={{ duration: 3.2, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
+            transition={loopWhile(isLooping, { duration: 3.2, ease: "easeInOut" })}
           />
 
           {/* Slowly rotating gradient ring */}
@@ -104,8 +112,8 @@ const Hero = () => {
               background:
                 "conic-gradient(from 0deg, var(--color-accent), var(--color-accent-2), transparent 60%, var(--color-accent))",
             }}
-            animate={reduceMotion ? {} : { rotate: 360 }}
-            transition={{ duration: 9, repeat: reduceMotion ? 0 : Infinity, ease: "linear" }}
+            animate={{ rotate: isLooping ? 360 : 0 }}
+            transition={loopWhile(isLooping, { duration: 9, ease: "linear" })}
           />
 
           <div className="glass-panel relative rounded-full bg-bg p-1">
@@ -130,7 +138,7 @@ const Hero = () => {
         >
           Backend
           <br />
-          <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-accent to-accent-2 bg-clip-text text-transparent">
             Developer
           </span>
         </motion.h1>
@@ -203,8 +211,8 @@ const Hero = () => {
       >
         <span className="font-mono text-xs tracking-[0.2em] uppercase">Scroll</span>
         <motion.div
-          animate={reduceMotion ? {} : { y: [0, 8, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: EASE }}
+          animate={{ y: isLooping ? [0, 8, 0] : 0 }}
+          transition={loopWhile(isLooping, { duration: 1.6, ease: EASE })}
           className="flex h-8 w-5 justify-center rounded-full border border-border pt-1.5"
         >
           <span className="h-1.5 w-1 rounded-full bg-accent" />

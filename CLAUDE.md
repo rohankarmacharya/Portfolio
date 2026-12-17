@@ -161,8 +161,9 @@ Keep this list current. When you add a primitive or shared component, add a line
 - _(planned)_ `AnimatedCard` (`shared/motion/animated-card.tsx`): `Card` that takes part in a reveal stagger and lifts on hover.
 - `MagneticButton` (`shared/motion/magnetic-button.tsx`): a button or link (`as="a"`) with a cursor pull. Props: `as`, `strength`, plus the button or anchor props. Disabled under reduced motion. Becomes a wrapper around `Button` once that exists.
 - _(planned)_ `Overlay` (`shared/overlay.tsx`): animated dialog shell (backdrop + panel) over `ui/dialog`, using Radix `forceMount` with `AnimatePresence`, so each overlay keeps its own enter and exit animation.
-- `AuroraBackground` (`shared/aurora-background.tsx`): ambient blurred background. Props: `interactive`, `className`.
-- `VisualFrame` (`shared/visual-frame.tsx`): glass frame around a 200x150 SVG. Props: `children`, `className`, `aspect`.
+- `AuroraBackground` (`shared/aurora-background.tsx`): ambient background of drifting radial-gradient glows (no blur filter). Props: `interactive`, `className`.
+- `VisualFrame` (`shared/visual-frame.tsx`): glass frame around a 200x150 SVG. Mounts its children only while on screen. Props: `children`, `className`, `aspect`.
+- `useIsOnScreen` (`hooks/use-is-on-screen.ts`) and `loopWhile` (`lib/motion/variants.ts`): stop endless JavaScript animations off screen. Either unmount the looping element (`{isOnScreen && …}`), or keep it and pass `transition={loopWhile(isLooping, {...})}` with a resting value in `animate` when `isLooping` is false.
 - _(planned)_ `Logo`, `SocialLinks`, `FormField`.
 
 ## Writing components
@@ -294,7 +295,9 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
 - Variants use `cva` in `ui/`, and `cn` from `@/lib/utils/classnames` everywhere. When you add a custom `@theme` token name, add it to the `extendTailwindMerge` config in `classnames.ts` as well.
 - Heading styles (`SECTION_TITLE_LG`, `SECTION_TITLE_MD`, …) live in `src/lib/styles/typography.ts`. Headings take their size from there, never ad hoc.
 - `.glass-panel`, `.noise-overlay` and the aurora keyframes in `globals.css` are the only custom CSS classes. Prefer a `ui/` variant over a new global class.
-- Motion variants and easing come from `src/lib/motion/variants.ts`. Infinite animations must respect `useReducedMotion()`.
+- Motion variants and easing come from `src/lib/motion/variants.ts`. Infinite animations must respect `useReducedMotion()`, and those driven by JavaScript (motion `repeat: Infinity`, `requestAnimationFrame`) stop off screen through `useIsOnScreen`.
+- No large `blur()` filters for decorative glows: use a radial gradient (`bg-radial-[ellipse_farthest-corner] from-accent/10 to-transparent to-70%`). A big blur, above all one that moves, is slow to repaint on older phones. Keep `backdrop-blur` on fixed bars at `md` or less.
+- Gradients use `bg-linear-to-*` and `bg-radial-[ellipse_farthest-corner]`, never `bg-gradient-to-*` or a bare `bg-radial`: those two compile to `in oklab` interpolation with no fallback, which Safari 15 drops, so the gradient (and any `bg-clip-text` text on it) disappears there.
 
 ## Tooling
 
@@ -304,6 +307,7 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
   - `@typescript-eslint/consistent-type-imports`, `consistent-type-assertions` (`as const` only), `no-non-null-assertion`
   - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized. An `import type` sits next to the other imports from the same module. `make lint-fix` sorts them.
   - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above (ui, shared, each module, and lib/hooks/content/types). The per-module rule reads the folders under `components/modules/`, so a new module is covered automatically. Each layer block repeats the `../` ban, because a later block replaces an earlier one in flat config; keep that when you edit `eslint.config.mjs`.
+- **Browser targets:** `browserslist` in `package.json` is Next's default lowered to Safari and iOS 15, because iPhones up to the 7 can't update past iOS 15 (and every iOS browser, Chrome and in-app ones included, uses that Safari engine). With Next's default (Safari 16.4), the client bundle ships syntax those phones can't parse, so the page never hydrates and stays blank. Don't remove it.
 - **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `make format`.
 - **Commits and hooks**: husky + commitlint enforce the commit message rules, and a pre-push build. One logical change per commit. The owner makes the commits. See "Git workflow".
 

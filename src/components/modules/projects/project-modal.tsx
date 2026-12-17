@@ -49,7 +49,7 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="glass-panel fixed inset-x-4 top-[8vh] bottom-[8vh] z-[71] max-w-[92vw] overflow-y-auto rounded-3xl sm:inset-x-auto sm:left-1/2 sm:w-[38rem] sm:-translate-x-1/2"
           >
-            <div className="sticky top-0 z-10 flex justify-end bg-bg/70 p-4 backdrop-blur-sm">
+            <div className="sticky top-0 z-10 flex justify-end bg-bar p-4 backdrop-blur-sm">
               <button
                 ref={closeRef}
                 onClick={onClose}

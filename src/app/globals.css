@@ -15,6 +15,11 @@
   --color-accent-soft: rgba(109, 90, 239, 0.08);
   --color-accent-fg: #ffffff;
   --color-danger: #c42b2b;
+  /* See-through versions of theme colors. Use these, never an opacity modifier (`bg-bg/90`) on a
+     color that changes with the theme: without color-mix() (Safari 15), Tailwind falls back to
+     the light value, so dark mode shows light bars on older iPhones. */
+  --color-bar: rgba(247, 248, 251, 0.9);
+  --color-surface-translucent: rgba(255, 255, 255, 0.6);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -34,6 +39,8 @@
   --color-accent-soft: rgba(139, 123, 255, 0.12);
   --color-accent-fg: #07080c;
   --color-danger: #ff8a8a;
+  --color-bar: rgba(7, 8, 12, 0.9);
+  --color-surface-translucent: rgba(16, 18, 32, 0.6);
 }
 
 /* Tallest navbar height (82px on desktop) plus a small gap. Section anchors use it as their

@@ -67,7 +67,7 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 z-50 flex w-full items-center px-5 py-4 transition-all duration-300 lg:px-8 xl:px-[8%] ${isScroll ? "border-b border-border bg-bg/90 shadow-sm backdrop-blur-md backdrop-saturate-150" : "bg-transparent"}`}
+        className={`fixed top-0 z-50 flex w-full items-center px-5 py-4 transition-all duration-300 lg:px-8 xl:px-[8%] ${isScroll ? "border-b border-border bg-bar shadow-sm backdrop-blur-md backdrop-saturate-150" : "bg-transparent"}`}
       >
         {/* Logo */}
         <div className="flex items-center">
@@ -78,7 +78,7 @@ const Navbar = () => {
 
         {/* Desktop Menu: from lg, since below that the full-name logo and the menu don't fit on one row */}
         <div className="flex flex-1 justify-center">
-          <ul className="hidden items-center gap-1 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm lg:flex">
+          <ul className="hidden items-center gap-1 rounded-full border border-border bg-surface-translucent px-3 py-1.5 backdrop-blur-sm lg:flex">
             {SECTIONS.map(({ id, label }) => (
               <li key={id} className="relative">
                 <button

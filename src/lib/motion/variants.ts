@@ -1,4 +1,4 @@
-import type { Variants } from "motion/react";
+import type { Transition, Variants } from "motion/react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -29,6 +29,15 @@ export const viewport = { once: true, amount: 0.3 };
  * scrolls into view: `<motion.h2 {...revealOnScroll} variants={fadeUp}>`.
  */
 export const revealOnScroll = { initial: "hidden", whileInView: "show", viewport } as const;
+
+/**
+ * Transition for an endless loop that runs only while `isRunning`. Pair it with keyframes in
+ * `animate` while running and a resting value otherwise: the zero-length transition snaps to the
+ * resting value and ends the loop, so a loop that is off screen costs nothing.
+ */
+export function loopWhile(isRunning: boolean, transition: Transition): Transition {
+  return isRunning ? { ...transition, repeat: Infinity } : { duration: 0 };
+}
 
 // Used by the architecture node-graph to draw SVG paths on reveal.
 export const drawPath: Variants = {

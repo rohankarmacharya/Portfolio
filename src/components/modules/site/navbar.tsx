@@ -67,7 +67,7 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 z-50 flex w-full items-center px-5 py-4 transition-all duration-300 lg:px-8 xl:px-[8%] ${isScroll ? "border-b border-border bg-bg/85 shadow-sm backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
+        className={`fixed top-0 z-50 flex w-full items-center px-5 py-4 transition-all duration-300 lg:px-8 xl:px-[8%] ${isScroll ? "border-b border-border bg-bg/90 shadow-sm backdrop-blur-md backdrop-saturate-150" : "bg-transparent"}`}
       >
         {/* Logo */}
         <div className="flex items-center">

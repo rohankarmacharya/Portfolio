@@ -2,8 +2,10 @@
 
 import React, { useEffect, useRef } from "react";
 
+import { cn } from "@/lib/utils/classnames";
+
 /**
- * Shared ambient signature background: layered blurred aurora blobs.
+ * Shared ambient signature background: layered soft aurora glows.
  * Pure transform/opacity animation (no canvas/particles) so it stays cheap.
  * When `interactive`, a soft glow tracks the pointer via a CSS variable,
  * updated through rAF so it never fires on every raw mousemove event.
@@ -13,7 +15,7 @@ export type AuroraBackgroundProps = {
   className?: string;
 };
 
-const AuroraBackground = ({ interactive = false, className = "" }: AuroraBackgroundProps) => {
+const AuroraBackground = ({ interactive = false, className }: AuroraBackgroundProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef<number | null>(null);
 
@@ -42,17 +44,19 @@ const AuroraBackground = ({ interactive = false, className = "" }: AuroraBackgro
   }, [interactive]);
 
   return (
-    <div ref={ref} className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
-      <div className="animate-aurora-1 absolute top-[-10%] left-[10%] h-[42rem] w-[42rem] rounded-full bg-accent/25 blur-[110px]" />
-      <div className="animate-aurora-2 absolute top-[15%] right-[5%] h-[34rem] w-[34rem] rounded-full bg-accent-2/20 blur-[100px]" />
-      <div className="animate-aurora-3 absolute bottom-[-15%] left-[30%] h-[36rem] w-[36rem] rounded-full bg-accent/15 blur-[120px]" />
+    <div ref={ref} className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden", className)}>
+      {/* Radial gradients, not blurred circles: a large blur filter that moves has to be repainted
+          every frame, which made older phones stutter. The drift is transform only. */}
+      <div className="animate-aurora-1 absolute top-[-10%] left-[10%] h-[42rem] w-[42rem] bg-radial-[ellipse_farthest-corner] from-accent/25 to-transparent to-70%" />
+      <div className="animate-aurora-2 absolute top-[15%] right-[5%] h-[34rem] w-[34rem] bg-radial-[ellipse_farthest-corner] from-accent-2/20 to-transparent to-70%" />
+      <div className="animate-aurora-3 absolute bottom-[-15%] left-[30%] h-[36rem] w-[36rem] bg-radial-[ellipse_farthest-corner] from-accent/15 to-transparent to-70%" />
 
       {interactive && (
         <div
           className="absolute inset-0 opacity-0 transition-opacity duration-500 dark:opacity-60"
           style={{
             background:
-              "radial-gradient(600px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%)",
+              "radial-gradient(600px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), var(--color-accent-soft), transparent 70%)",
           }}
         />
       )}
